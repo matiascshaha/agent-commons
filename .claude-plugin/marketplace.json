@@ -8,14 +8,29 @@
   },
   "plugins": [
     {
-      "name": "core",
-      "source": "./plugins/core",
-      "description": "Know-how every agent gets: writing requirements docs, code review, testing and system design."
+      "name": "code-review",
+      "source": "./plugins/code-review",
+      "description": "Review a change for correctness, tests, clarity and duplicated logic, and give a verdict the author can act on."
     },
     {
-      "name": "reasoning",
-      "source": "./plugins/reasoning",
-      "description": "Opt-in reasoning recipes, such as first principles. Recent models reason well on their own, so load these only when you want the recipe."
+      "name": "first-principles",
+      "source": "./plugins/first-principles",
+      "description": "Reason from the goal and constraints instead of the nearest familiar pattern. Opt-in: recent models reason well on their own, so load it only when you want the recipe."
+    },
+    {
+      "name": "requirements-doc",
+      "source": "./plugins/requirements-doc",
+      "description": "Write or update a requirements doc in our structure: goals, numbered requirements, acceptance criteria, statuses, alternatives, risks and open questions."
+    },
+    {
+      "name": "system-design",
+      "source": "./plugins/system-design",
+      "description": "Design the structure of a feature or system so a team can build it in parallel without duplicated logic."
+    },
+    {
+      "name": "testing",
+      "source": "./plugins/testing",
+      "description": "Write and run tests that show whether a change works, and report failures precisely."
     },
     {
       "name": "web",

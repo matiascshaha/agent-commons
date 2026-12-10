@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "requirements-doc",
+  "version": "0.1.0",
+  "description": "Write or update a requirements doc in our structure: goals, numbered requirements, acceptance criteria, statuses, alternatives, risks and open questions.",
+  "author": {
+    "name": "matiascshaha",
+    "url": "https://github.com/matiascshaha"
+  },
+  "repository": "https://github.com/matiascshaha/agent-commons"
+}

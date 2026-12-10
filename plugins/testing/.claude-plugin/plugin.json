@@ -1,7 +1,7 @@
 {
-  "name": "core",
-  "version": "0.2.0",
-  "description": "Know-how every agent gets: writing requirements docs, code review, testing and system design.",
+  "name": "testing",
+  "version": "0.1.0",
+  "description": "Write and run tests that show whether a change works, and report failures precisely.",
   "author": {
     "name": "matiascshaha",
     "url": "https://github.com/matiascshaha"

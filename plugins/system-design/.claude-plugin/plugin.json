@@ -1,7 +1,7 @@
 {
-  "name": "reasoning",
+  "name": "system-design",
   "version": "0.1.0",
-  "description": "Opt-in reasoning recipes, such as first principles. Recent models reason well on their own, so load these only when you want the recipe.",
+  "description": "Design the structure of a feature or system so a team can build it in parallel without duplicated logic.",
   "author": {
     "name": "matiascshaha",
     "url": "https://github.com/matiascshaha"

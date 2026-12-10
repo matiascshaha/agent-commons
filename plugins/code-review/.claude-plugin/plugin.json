@@ -1,0 +1,10 @@
+{
+  "name": "code-review",
+  "version": "0.1.0",
+  "description": "Review a change for correctness, tests, clarity and duplicated logic, and give a verdict the author can act on.",
+  "author": {
+    "name": "matiascshaha",
+    "url": "https://github.com/matiascshaha"
+  },
+  "repository": "https://github.com/matiascshaha/agent-commons"
+}

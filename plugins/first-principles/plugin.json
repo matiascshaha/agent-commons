@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "reasoning",
+  "name": "first-principles",
   "version": "0.1.0",
-  "description": "Opt-in reasoning recipes, such as first principles. Recent models reason well on their own, so load these only when you want the recipe.",
+  "description": "Reason from the goal and constraints instead of the nearest familiar pattern. Opt-in: recent models reason well on their own, so load it only when you want the recipe.",
   "author": {
     "name": "matiascshaha",
     "url": "https://github.com/matiascshaha"
