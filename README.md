@@ -12,7 +12,8 @@ generated from the standard ones by `vd commons build`. One catalog,
 
 | Plugin | What it gives an agent |
 | --- | --- |
-| `core` | Skills every agent gets. `requirements-doc`: write or update a requirements doc in our structure (goals, numbered requirements, acceptance criteria, statuses, alternatives, risks, open questions). |
+| `core` | Know-how every agent gets, as skills it loads when a task calls for them. `requirements-doc`: write or update a requirements doc in our structure. `code-review`: review a change and give a verdict. `testing`: write and run tests and report failures precisely. `system-design`: design the structure so a team can build in parallel without duplicated logic. |
+| `reasoning` | Opt-in reasoning recipes. `first-principles`: reason from the goal and constraints instead of the nearest pattern. Not loaded by default: recent models reason well on their own, and forcing a recipe can cost more without helping. |
 | `web` | Read web pages as text, through the official MCP fetch server (`mcp-server-fetch`, pinned). Opt-in. |
 
 ```

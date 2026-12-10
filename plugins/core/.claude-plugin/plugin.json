@@ -1,7 +1,7 @@
 {
   "name": "core",
-  "version": "0.1.0",
-  "description": "Skills every agent gets: how we write requirements docs, and more as we add them.",
+  "version": "0.2.0",
+  "description": "Know-how every agent gets: writing requirements docs, code review, testing and system design.",
   "author": {
     "name": "matiascshaha",
     "url": "https://github.com/matiascshaha"
