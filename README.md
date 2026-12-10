@@ -10,16 +10,25 @@ generated from the standard ones by `vd commons build`. One catalog,
 
 ## What's in it
 
+One plugin per job, kept small, in the same shape as Anthropic's
+[official marketplace](https://github.com/anthropics/claude-plugins-official): each plugin is
+named in kebab-case after what it does, a plugin with one skill names the skill after itself,
+and each has its own README. An agent lists exactly the plugins it needs.
+
 | Plugin | What it gives an agent |
 | --- | --- |
-| `core` | Know-how every agent gets, as skills it loads when a task calls for them. `requirements-doc`: write or update a requirements doc in our structure. `code-review`: review a change and give a verdict. `testing`: write and run tests and report failures precisely. `system-design`: design the structure so a team can build in parallel without duplicated logic. |
-| `reasoning` | Opt-in reasoning recipes. `first-principles`: reason from the goal and constraints instead of the nearest pattern. Not loaded by default: recent models reason well on their own, and forcing a recipe can cost more without helping. |
+| `requirements-doc` | Write or update a requirements doc in our structure. |
+| `code-review` | Review a change and give a verdict the author can act on. |
+| `testing` | Write and run tests, and report failures precisely. |
+| `system-design` | Design the structure so a team can build in parallel without duplicated logic. |
+| `first-principles` | Reason from the goal and constraints instead of the nearest pattern. Opt-in: recent models reason well on their own, and forcing a recipe can cost more without helping. |
 | `web` | Read web pages as text, through the official MCP fetch server (`mcp-server-fetch`, pinned). Opt-in. |
 
 ```
 commons.yaml                      name and owner
 .claude-plugin/marketplace.json   generated catalog
 plugins/<plugin>/
+  README.md                       what it does and when to use it
   plugin.json                     Agent Plugins manifest (edit this)
   skills/<skill>/SKILL.md         skills (edit these)
   mcp.json                        MCP servers (edit this)
@@ -33,11 +42,11 @@ plugins/<plugin>/
 
 ```
 /plugin marketplace add matiascshaha/agent-commons
-/plugin install core@agent-commons
+/plugin install code-review@agent-commons
 ```
 
-**Codex:** add this repo as a plugin marketplace, then install `core` (Codex reads the same
-catalog and the standard `plugin.json`).
+**Codex:** add this repo as a plugin marketplace, then install the plugins you want (Codex
+reads the same catalog and the standard `plugin.json`).
 
 **A virtual department:** in `project.yaml`:
 
@@ -45,7 +54,7 @@ catalog and the standard `plugin.json`).
 commons:
   url: github.com/matiascshaha/agent-commons
   ref: stable          # follow releases; or an exact commit to pin
-  plugins: [core]      # every agent gets these; an agent's soul.md can add more
+  plugins: [code-review, testing]   # every agent gets these; an agent's soul.md adds more
 ```
 
 Agents fetch the commons at that ref when each task starts, read-only.
@@ -55,7 +64,8 @@ folder (for example the Claude Agent SDK's `plugins` option).
 
 ## Changing it
 
-1. Edit `plugin.json`, `skills/` or `mcp.json` in a plugin, or add a plugin folder.
+1. Edit `plugin.json`, `skills/`, `mcp.json` or `README.md` in a plugin, or add a plugin
+   folder for a new job rather than growing an existing plugin.
 2. Run `vd commons build`, then `vd commons check`. The check fails if a generated file is
    stale, a plugin or skill breaks the standard, an MCP server is not pinned to an exact
    version, or something looks like a secret.
@@ -68,4 +78,6 @@ Rules:
 - **Pin every MCP server** to an exact version (`pkg==1.2.3`, `pkg@1.2.3`, or an image digest).
 - **No secrets here, ever.** An MCP server that needs a credential gets it from the
   environment of the agent that runs it.
+- **Plugin names are permanent.** Departments and installs refer to a plugin by name, so
+  renaming one breaks them. Add a new plugin instead.
 - **Agents only read this repo.** Give them read-only access.

@@ -1,0 +1,10 @@
+{
+  "name": "first-principles",
+  "version": "0.1.0",
+  "description": "Reason from the goal and constraints instead of the nearest familiar pattern. Opt-in: recent models reason well on their own, so load it only when you want the recipe.",
+  "author": {
+    "name": "matiascshaha",
+    "url": "https://github.com/matiascshaha"
+  },
+  "repository": "https://github.com/matiascshaha/agent-commons"
+}
