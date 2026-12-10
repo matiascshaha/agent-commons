@@ -10,7 +10,12 @@
     {
       "name": "core",
       "source": "./plugins/core",
-      "description": "Skills every agent gets: how we write requirements docs, and more as we add them."
+      "description": "Know-how every agent gets: writing requirements docs, code review, testing and system design."
+    },
+    {
+      "name": "reasoning",
+      "source": "./plugins/reasoning",
+      "description": "Opt-in reasoning recipes, such as first principles. Recent models reason well on their own, so load these only when you want the recipe."
     },
     {
       "name": "web",

@@ -1,0 +1,10 @@
+{
+  "name": "reasoning",
+  "version": "0.1.0",
+  "description": "Opt-in reasoning recipes, such as first principles. Recent models reason well on their own, so load these only when you want the recipe.",
+  "author": {
+    "name": "matiascshaha",
+    "url": "https://github.com/matiascshaha"
+  },
+  "repository": "https://github.com/matiascshaha/agent-commons"
+}
