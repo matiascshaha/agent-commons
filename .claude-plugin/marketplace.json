@@ -31,11 +31,6 @@
       "name": "testing",
       "source": "./plugins/testing",
       "description": "Write and run tests that show whether a change works, and report failures precisely."
-    },
-    {
-      "name": "web",
-      "source": "./plugins/web",
-      "description": "Read web pages as text, through the official MCP fetch server."
     }
   ]
 }
