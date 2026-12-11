@@ -22,7 +22,10 @@ and each has its own README. An agent lists exactly the plugins it needs.
 | `testing` | Write and run tests, and report failures precisely. |
 | `system-design` | Design the structure so a team can build in parallel without duplicated logic. |
 | `first-principles` | Reason from the goal and constraints instead of the nearest pattern. Opt-in: recent models reason well on their own, and forcing a recipe can cost more without helping. |
-| `web` | Read web pages as text, through the official MCP fetch server (`mcp-server-fetch`, pinned). Opt-in. |
+
+There is no web plugin: the Claude Agent SDK and Claude Code have WebFetch and WebSearch built
+in, and a department agent opts into them with `web: true` in its `soul.md`. Add an MCP server
+here only for something the SDKs don't already do.
 
 ```
 commons.yaml                      name and owner
@@ -57,7 +60,9 @@ commons:
   plugins: [code-review, testing]   # every agent gets these; an agent's soul.md adds more
 ```
 
-Agents fetch the commons at that ref when each task starts, read-only.
+`vd build` resolves that ref to one commit and bakes the plugins each agent uses into its
+image, so deployed agents never fetch the commons; a local `vd run` fetches it at each task
+start, read-only.
 
 **Any other app:** clone the repo at a tag or commit and point your agent SDK at a plugin
 folder (for example the Claude Agent SDK's `plugins` option).
