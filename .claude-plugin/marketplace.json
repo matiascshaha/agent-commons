@@ -15,7 +15,7 @@
     {
       "name": "code-standard",
       "source": "./plugins/code-standard",
-      "description": "One definition of good code for every project: short rules, a layout per type of project, and checks a machine can run."
+      "description": "One definition of good code for every project: a short guide, a rubric for reviewers, checks a machine can run, and an example layout."
     },
     {
       "name": "first-principles",

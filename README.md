@@ -19,7 +19,7 @@ and each has its own README. An agent lists exactly the plugins it needs.
 | --- | --- |
 | `requirements-doc` | Write or update a requirements doc in our structure. |
 | `code-review` | Review a change and give a verdict the author can act on. |
-| `code-standard` | One definition of good code: short rules, a layout per type of project, and checks a machine can run. |
+| `code-standard` | One definition of good code: a short guide, a rubric for reviewers, checks a machine can run, and an example layout. |
 | `testing` | Write and run tests, and report failures precisely. |
 | `system-design` | Design the structure so a team can build in parallel without duplicated logic. |
 | `first-principles` | Reason from the goal and constraints instead of the nearest pattern. Opt-in: recent models reason well on their own, and forcing a recipe can cost more without helping. |

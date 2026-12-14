@@ -5,14 +5,21 @@ from its own idea of best practice. Only the owner of this repo changes it.
 
 ## What it gives an agent
 
-- Skill `code-standard`: the written rules, for what needs judgment.
-- `layouts/`: where files go, for each type of project. So far: a Python API.
-- `checks/check.py`: a script for what a machine can decide. It covers Python and needs only
-  Python 3.10 or newer.
+- **A guide** (`SKILL.md`): the owner's opinions on where code goes and what it is called, and
+  the mistakes agents keep making. It is short on purpose. It leaves out what a model already
+  does well.
+- **A rubric** (`review.md`): the questions a reviewer asks of a change, for what only a
+  reader can judge.
+- **Checks** (`checks/check.py`): a script for what a machine can decide. It covers Python and
+  needs only Python 3.10 or newer.
+- **An example** (`examples/`): a small real project for each type of layout. So far: a
+  Python API.
+- **A page on command-line tools** (`cli.md`).
 
 ## When it is used
 
-When an agent writes, moves or reviews code.
+When an agent writes, moves or reviews code. It works best loaded at the start of every coding
+task, because an agent does not reliably pick up a skill on its own.
 
 ## Running the checks
 
@@ -21,11 +28,13 @@ From `skills/code-standard/`:
 ```
 python checks/check.py path/to/package                # any Python package
 python checks/check.py --layout api path/to/api       # also the API layout
-python checks/check.py --allow size:old/report.py path/to/package
+python checks/check.py --allow names:old/utils.py path/to/package
 ```
 
-It prints each problem with its fix and exits 1 if there are any. Exceptions are part of the
-command, not a comment or a file in the project, so a change cannot excuse itself. Run it from
-CI or from whoever accepts the change, not only from the author's side.
+It prints each problem with its fix and exits 1 if there are any. Vague names, features
+reaching into each other and loops are problems. Size is only a warning (a file over 400 lines,
+a function over 50), because no size limit is known to make code easier to read.
 
-The size limits (400 lines a file, 50 a function) are starting points, not proven numbers.
+Exceptions are part of the command, not a comment or a file in the project, so a change cannot
+excuse itself. Run it from CI or from whoever accepts the change, not only from the author's
+side.
