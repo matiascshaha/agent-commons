@@ -1,0 +1,10 @@
+{
+  "name": "code-standard",
+  "version": "0.1.0",
+  "description": "One definition of good code for every project: short rules, a layout per type of project, and checks a machine can run.",
+  "author": {
+    "name": "matiascshaha",
+    "url": "https://github.com/matiascshaha"
+  },
+  "repository": "https://github.com/matiascshaha/agent-commons"
+}

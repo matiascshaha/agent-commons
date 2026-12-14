@@ -13,6 +13,11 @@
       "description": "Review a change for correctness, tests, clarity and duplicated logic, and give a verdict the author can act on."
     },
     {
+      "name": "code-standard",
+      "source": "./plugins/code-standard",
+      "description": "One definition of good code for every project: short rules, a layout per type of project, and checks a machine can run."
+    },
+    {
       "name": "first-principles",
       "source": "./plugins/first-principles",
       "description": "Reason from the goal and constraints instead of the nearest familiar pattern. Opt-in: recent models reason well on their own, so load it only when you want the recipe."
