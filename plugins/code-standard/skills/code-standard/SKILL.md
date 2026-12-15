@@ -49,9 +49,13 @@ they are firmer than the rest.
 - **A function's name covers everything it does.** If it changes something the name doesn't
   mention, or a true/false argument switches it between two behaviors, split or rename it,
   because readers trust the name.
-- **Start with a function. Use a class only when several functions share state that must stay
-  in step.** A class with one method besides its constructor should be a function, because a
-  class is one more thing to learn.
+- **Start with a function**, because a class is one more thing to learn.
+  - Write an interface only when there are two or more real versions of something. It lists
+    the calls and has no code.
+  - If the interface has one call, write each version as a function. If it has several calls
+    that go together, write each version as a class.
+  - Otherwise, use a class only when it holds data its methods must keep correct, or setup that
+    most of its methods use. A class with one method and no data is just a function.
 - **Length is a signal, not a limit.** Split a file or function when each part can be
   understood without the other. If a reader would flip between the pieces, leave it whole.
 - **No comments or docstrings.** Make the names and structure say it instead, because agents'
