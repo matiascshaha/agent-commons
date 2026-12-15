@@ -1,5 +1,3 @@
-"""What a character looks like."""
-
 from dataclasses import dataclass
 
 

@@ -1,5 +1,3 @@
-"""Saving and reading chat messages."""
-
 from chat.shapes import Message
 from database.connection import connect
 

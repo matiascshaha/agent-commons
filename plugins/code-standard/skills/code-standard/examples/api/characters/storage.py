@@ -1,5 +1,3 @@
-"""Reading characters from the database."""
-
 from characters.shapes import Character
 from database.connection import connect
 

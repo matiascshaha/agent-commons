@@ -1,13 +1,3 @@
-"""Check a Python package against the code standard.
-
-    python check.py [--layout api] [--allow RULE:PATH] PACKAGE
-
-Prints each problem with its fix. Exits 0 when there are none, 1 when there are, 2 on bad usage.
-Size is only a warning, because length alone does not make code hard to read: a warning is
-printed and does not change the exit code. Exceptions are given on the command line and never
-read from the project, so a change cannot excuse itself.
-"""
-
 from __future__ import annotations
 
 import argparse

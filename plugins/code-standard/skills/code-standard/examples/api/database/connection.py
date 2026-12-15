@@ -1,5 +1,3 @@
-"""The one place that opens the database."""
-
 import sqlite3
 
 from config import DATABASE_PATH

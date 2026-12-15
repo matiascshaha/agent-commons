@@ -1,5 +1,3 @@
-"""What other features may ask about characters."""
-
 from characters import storage
 from characters.shapes import Character
 

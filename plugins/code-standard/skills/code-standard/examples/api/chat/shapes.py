@@ -1,5 +1,3 @@
-"""What a chat message looks like."""
-
 from dataclasses import dataclass
 
 

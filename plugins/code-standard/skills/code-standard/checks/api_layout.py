@@ -1,5 +1,3 @@
-"""Checks for the API layout, described in layouts/api.md."""
-
 from __future__ import annotations
 
 import ast

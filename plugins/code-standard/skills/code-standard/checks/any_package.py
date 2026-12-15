@@ -1,5 +1,3 @@
-"""Checks for any Python package: names, sizes and loops."""
-
 from __future__ import annotations
 
 import ast
@@ -37,7 +35,6 @@ def check_size(modules: list[Module]) -> Iterator[Problem]:
 
 
 def check_loops(modules: list[Module], package: Path) -> Iterator[Problem]:
-    """Loops between the package's top-level folders and files."""
     uses: dict[str, dict[str, tuple[str, int]]] = {}
     for module in modules:
         user = module.parts[0]

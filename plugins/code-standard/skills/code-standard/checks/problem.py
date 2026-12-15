@@ -1,5 +1,3 @@
-"""A problem a check found, and how to fix it."""
-
 from __future__ import annotations
 
 from dataclasses import dataclass

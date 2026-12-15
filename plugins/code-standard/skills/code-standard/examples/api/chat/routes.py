@@ -1,5 +1,3 @@
-"""The addresses chat answers."""
-
 from fastapi import APIRouter
 
 from chat import logic

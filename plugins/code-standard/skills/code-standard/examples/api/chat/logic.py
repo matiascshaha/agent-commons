@@ -1,5 +1,3 @@
-"""The decisions chat makes: what gets saved, and what a new chat starts with."""
-
 from characters.logic import get_character
 from chat import storage
 from chat.shapes import Message

@@ -1,5 +1,3 @@
-"""Read a package: its files, and what each one imports from inside the package."""
-
 from __future__ import annotations
 
 import ast
@@ -14,8 +12,6 @@ SKIPPED_FOLDERS = {"tests", "test", "migrations", "node_modules", "__pycache__",
 
 @dataclass(frozen=True)
 class Import:
-    """An import of something inside the package. `target` is ("chat", "logic", ...)."""
-
     target: tuple[str, ...]
     line: int
 
@@ -67,7 +63,6 @@ def local_imports(package: Path, module: Module) -> Iterator[Import]:
 
 
 def from_base(package: Path, module: Module, node: ast.ImportFrom) -> tuple[str, ...] | None:
-    """Where `from X import` points, inside the package, or None when it is outside."""
     named = tuple(node.module.split(".")) if node.module else ()
     if not node.level:
         return inside(package, named)
@@ -76,14 +71,12 @@ def from_base(package: Path, module: Module, node: ast.ImportFrom) -> tuple[str,
 
 
 def inside(package: Path, parts: tuple[str, ...]) -> tuple[str, ...] | None:
-    """Strip the package's own name (`api.chat.logic` is `chat.logic`), or None for other code."""
     folders = package.parts
     for size in range(min(len(parts), len(folders)), 0, -1):
         if parts[:size] == folders[-size:]:
             return parts[size:]
-    # An app run from inside its own folder imports `chat.logic` directly. A real package
-    # cannot, so there `import email` is the standard library even next to an email/ feature.
-    if not (package / "__init__.py").exists() and exists(package, parts[0]):
+    run_from_own_folder = not (package / "__init__.py").exists()
+    if run_from_own_folder and exists(package, parts[0]):
         return parts
     return None
 

@@ -29,7 +29,7 @@ python checks/check.py --layout api path/to/api       # also the API layout
 python checks/check.py --allow names:old/utils.py path/to/package
 ```
 
-It prints each problem with its fix and exits 1 if there are any. Vague names, features
+It prints each problem with its fix and exits 1 if there are any, 2 on bad usage. Vague names, features
 reaching into each other and loops are problems. Size is only a warning (a file over 400 lines,
 a function over 50), because no size limit is known to make code easier to read.
 
