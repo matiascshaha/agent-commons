@@ -11,7 +11,7 @@ fewer names to learn.
 
 ## Rules
 
-The first ten, on where things go and what they're called, matter most to the owner, so
+The first eleven, on where things go and what they're called, matter most to the owner, so
 they are firmer than the rest.
 
 - **Readable means guessable at every level.** The top-level folders say what the project
@@ -31,6 +31,9 @@ they are firmer than the rest.
 - **Add a folder only when a group of files clearly belongs together and has a specific
   name.** A new top-level folder changes the project's shape, so ask whoever owns the
   architecture.
+- **When a file splits into parts, make a folder with the file's name, and name each part for
+  its job.** Don't repeat the folder's name in the part names: `tools/manager.py`, not
+  `tools_manager.py` or `tools/tools_manager.py`.
 - **Put code next to the one thing that uses it, and move it up only when a second thing
   needs it.** Code moved early gets shaped for the wrong use.
 - **Code that more than one service needs lives once, in the project's shared library.**
