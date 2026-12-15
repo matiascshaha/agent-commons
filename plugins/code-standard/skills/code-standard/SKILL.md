@@ -11,7 +11,7 @@ fewer names to learn.
 
 ## Rules
 
-The first nine, on where things go and what they're called, matter most to the owner, so
+The first ten, on where things go and what they're called, matter most to the owner, so
 they are firmer than the rest.
 
 - **Readable means guessable at every level.** The top-level folders say what the project
@@ -20,8 +20,12 @@ they are firmer than the rest.
 - **Name files and folders in full words after what they provide**, specific enough to guess
   the contents: `invoice_totals`, not `helpers`. If no specific name fits, the grouping is
   wrong, so regroup instead of settling for a vague name.
-- **Group by feature, not by kind of file**, so a feature's routes, logic and storage sit
-  together. A change to one feature then stays in one folder.
+- **Group by feature, not by kind of code.** All of a feature's code sits in one folder, so a
+  change to one feature stays there.
+- **Inside a feature, keep its jobs apart:** handling requests, making decisions, and reading
+  or writing data. A small feature can keep them as separate functions in one file. Give each
+  job its own file once the feature grows. Then only the data code ever touches the database,
+  and each job has one place to change.
 - **Add to an existing file when a maintainer would look for the code there.** A new file is
   for a distinct idea that earns its own name.
 - **Add a folder only when a group of files clearly belongs together and has a specific
