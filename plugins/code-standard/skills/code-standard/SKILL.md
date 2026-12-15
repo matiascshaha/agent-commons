@@ -47,8 +47,9 @@ they are firmer than the rest.
   querying its tables.** Then a feature can change how it stores data without breaking the
   others.
 - **A function's name covers everything it does.** If it changes something the name doesn't
-  mention, or a true/false argument switches it between two behaviors, split or rename it,
-  because readers trust the name.
+  mention, split or rename it, because readers trust the name.
+- **Pass true/false arguments by name**, like `wait=True`, never a bare `True`, so the call
+  reads on its own. Split the function when the flag picks between two different jobs.
 - **Start with a function**, because a class is one more thing to learn.
   - Write an interface where the design needs a plug point: one place where different
     versions can be swapped in without changing the code that uses them, like a real version
