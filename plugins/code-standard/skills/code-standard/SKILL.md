@@ -11,7 +11,7 @@ fewer names to learn.
 
 ## Rules
 
-The first eleven, on where things go and what they're called, matter most to the owner, so
+The first twelve, on where things go and what they're called, matter most to the owner, so
 they are firmer than the rest.
 
 - **Readable means guessable at every level.** The top-level folders say what the project
@@ -36,6 +36,8 @@ they are firmer than the rest.
   `tools_manager.py` or `tools/tools_manager.py`.
 - **Put code next to the one thing that uses it, and move it up only when a second thing
   needs it.** Code moved early gets shaped for the wrong use.
+- **When two files need the same code, put it in its own file, named for what it does.** Don't
+  leave it inside one of them, because nobody looks for retry logic in `worker.py`.
 - **Code that more than one service needs lives once, in the project's shared library.**
   Copies in separate services drift apart, and nobody notices until they disagree.
 - **Code that isn't tied to this project and would help other repos belongs in the commons
