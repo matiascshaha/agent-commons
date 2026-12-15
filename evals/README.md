@@ -19,24 +19,31 @@ score both. They use the same task format and framework as the virtual departmen
 
 ## Running
 
-Docker must be running (`colima start`). From the repo root:
+Once, from the repo root, make a virtual environment and install what the evals need:
 
-    uv run --no-project --with inspect-ai --with inspect-swe --with anthropic --with pyyaml \
-        inspect eval evals/plugins.py -T agent=oracle --model mockllm/model   # every task must pass, $0
+    python3 -m venv .venv
+    source .venv/bin/activate
+    pip install -r evals/requirements.txt
 
-Swap `oracle` for `noop` (every task must fail, $0). Run both after adding or changing a task:
-if the reference solution fails, the task or a grader is broken; if doing nothing passes, a
-grader can be passed without doing the work.
+Then open Docker Desktop, and run:
+
+    inspect eval evals/plugins.py -T agent=oracle --model mockllm/model   # every task must pass, $0
+    inspect eval evals/plugins.py -T agent=noop --model mockllm/model     # every task must fail, $0
+
+Run both after adding or changing a task: if the reference solution fails, the task or a grader
+is broken; if doing nothing passes, a grader can be passed without doing the work. Inspect
+starts and removes the sandboxes itself; it needs Docker Desktop to be running.
 
 The real comparison needs `ANTHROPIC_API_KEY` in the environment, from wherever you keep it.
 `--model` is the model Claude Code runs on:
 
-    ... inspect eval evals/plugins.py -T plugin=true --model anthropic/claude-opus-5-5
-    ... inspect eval evals/plugins.py -T plugin=false --model anthropic/claude-opus-5-5
-    ... inspect view                                    # scores and transcripts
+    inspect eval evals/plugins.py -T plugin=true --model anthropic/claude-opus-5-5    # with the plugin
+    inspect eval evals/plugins.py -T plugin=false --model anthropic/claude-opus-5-5   # without it
+    inspect view                                                                      # scores and transcripts
 
 The key stays on your machine: Claude Code's calls go through Inspect's agent bridge, a proxy in
-the sandbox, which is also how every call ends up in the log with tokens and timing.
+the sandbox, which is also how every call ends up in the log with tokens and timing. Logs go to
+`logs/`.
 
 Options: `-T trials=5` sets the attempts per task (default 3), and `-T tasks=add-wishlist` runs
 only some tasks. The results show each grader's mean, pass@k (at least one of the k trials
