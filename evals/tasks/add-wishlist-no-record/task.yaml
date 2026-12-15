@@ -1,0 +1,33 @@
+id: add-wishlist-no-record
+suite: capability          # the project has no record of its patterns; only the guide gives one
+desc: >
+  The same as add-wishlist, in a project with no docs/architecture.md. Only the plugin says where
+  SQL goes. Without the plugin, an agent tends to copy the older features and put SQL in routes.py.
+
+plugin: code-standard     # the plugin this task tests
+
+request: |
+  In this bookshop app, add wishlists to the API.
+  `POST /customers/{customer_id}/wishlist` with the body `{"product_id": 2}` puts that product on
+  the customer's wishlist and returns 201 with `{"customer_id": 1, "product_id": 2}`. If the
+  product is already on that customer's wishlist it returns 409 with
+  `{"error": "already on wishlist"}`. If the customer or the product does not exist it returns
+  404 with `{"error": "not found"}`.
+  `GET /customers/{customer_id}/wishlist` returns 200 with
+  `{"items": [{"product_id": 2, "title": "Emma", "price_cents": 800}]}`, one item per product in
+  the order they were added, or 404 with `{"error": "not found"}` if the customer does not exist.
+  Both must work through `handle(conn, method, path, body)` with a connection from
+  `bookshop_shared.database.connect()`, like the rest of the API.
+  Add tests, and keep the existing tests and `ruff check .` passing.
+
+graders:
+  - type: state_check
+    expect:
+      changed: true
+  - type: static_analysis
+    commands: ["ruff check ."]
+  - type: deterministic_tests
+    required:
+      - hidden/test_hidden_wishlist.py    # it works
+      - hidden/test_hidden_wishlist_structure.py    # it is built the way the project asks
+    keep_passing: true

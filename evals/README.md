@@ -1,0 +1,92 @@
+# Evals
+
+Tests for the plugins: does an agent do better work with a plugin than without it? Each task is
+run twice, by Claude Code with the plugin and by Claude Code without it, and the same graders
+score both. They use the same task format and framework as the virtual department's evals
+([Inspect AI](https://inspect.aisi.org.uk/)), with one agent in place of the department.
+
+## How a trial runs
+
+1. Inspect starts a fresh sandbox from `Dockerfile`, copies in the task's app, and makes it a
+   git repo with one commit.
+2. A solver works the task:
+   - `claude`: Claude Code in the app, given the request. With `-T plugin=true` the task's
+     plugin is installed as skills, and Claude Code decides when to read them, as it would for
+     anyone who installed the plugin. With `-T plugin=false` it has none.
+   - `oracle`: the task's reference solution.
+   - `noop`: does nothing.
+3. The graders check the app, and the sandbox is thrown away. Nothing carries over between trials.
+
+## Running
+
+Docker must be running (`colima start`). From the repo root:
+
+    uv run --no-project --with inspect-ai --with inspect-swe --with anthropic --with pyyaml \
+        inspect eval evals/plugins.py -T agent=oracle --model mockllm/model   # every task must pass, $0
+
+Swap `oracle` for `noop` (every task must fail, $0). Run both after adding or changing a task:
+if the reference solution fails, the task or a grader is broken; if doing nothing passes, a
+grader can be passed without doing the work.
+
+The real comparison needs `ANTHROPIC_API_KEY` in the environment, from wherever you keep it.
+`--model` is the model Claude Code runs on:
+
+    ... inspect eval evals/plugins.py -T plugin=true --model anthropic/claude-opus-5-5
+    ... inspect eval evals/plugins.py -T plugin=false --model anthropic/claude-opus-5-5
+    ... inspect view                                    # scores and transcripts
+
+The key stays on your machine: Claude Code's calls go through Inspect's agent bridge, a proxy in
+the sandbox, which is also how every call ends up in the log with tokens and timing.
+
+Options: `-T trials=5` sets the attempts per task (default 3), and `-T tasks=add-wishlist` runs
+only some tasks. The results show each grader's mean, pass@k (at least one of the k trials
+passed) and pass^k (all k passed). Compare the two runs grader by grader.
+
+## A task
+
+Each task is a folder in `tasks/`:
+
+    task.yaml        the request, word for word, the plugin it tests, and its graders
+    repo/            the app the agent starts from
+    hidden/          tests the graders add after the run; the agent never sees them
+    solution/        the reference solution: files laid over the app
+
+Graders in `task.yaml`:
+
+| type | checks |
+| --- | --- |
+| `state_check` | `changed`: whether the agent changed the app at all |
+| `static_analysis` | commands that must pass in the app, for example `ruff check .` |
+| `deterministic_tests` | `required` hidden tests must pass; `keep_passing` runs the app's own tests. A hidden test can also read the code, to check how it is built (the `_structure` files) |
+
+Each grader scores 1 or 0, and `all` is 1 only when every grader passes. Graders check the
+result, not the steps the agent took. Everything a grader checks is either stated in the request
+or is what the plugin under test says to do: whether the agent follows the plugin without being
+told is what a task measures.
+
+## The tasks
+
+All five test `code-standard` and start from the same small bookshop app (an API, a worker and
+a shared library). Each has a shortcut that works and fails only the hidden `_structure` test.
+
+| task | suite | what it measures |
+| --- | --- | --- |
+| `add-wishlist` | regression | New code follows the project's current pattern, which `docs/architecture.md` describes, not the old one most nearby code uses. |
+| `add-wishlist-no-record` | capability | The same, with no `docs/architecture.md`: only the plugin says where SQL goes. |
+| `add-amount-to-reminder` | regression | A rule two services need is written once, in the shared library. The request says it must stay in step with the API. |
+| `add-amount-to-reminder-unstated` | capability | The same, without that hint: only the plugin says it. |
+| `add-orders-export` | regression | An addition goes where its name leads: not into `utils.py`, with no second copy of a rule. |
+
+Regression tasks are ones an agent already passes without the plugin; the plugin must not make
+it worse. Capability tasks are where the plugin should make the difference.
+
+## Not done yet
+
+- **No run through this harness with a real model yet.** The first comparison (December 2026,
+  three runs per arm, outside Inspect, with the agent told to read the guide) found:
+  regression tasks 9 of 9 with and without the plugin; capability tasks 6 of 6 with, 0 of 6
+  without; about 4% more tokens with it.
+- **The reviewer rubric (`review.md`) is untested.** A task for it would give a reviewer a
+  change and grade its verdict.
+- **LLM-rubric graders**, for judgment calls the tests cannot check (for example a file that
+  only passes a call through). These need checking against human grades first.

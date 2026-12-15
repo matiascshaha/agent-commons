@@ -76,6 +76,7 @@ folder (for example the Claude Agent SDK's `plugins` option).
    stale, a plugin or skill breaks the standard, an MCP server is not pinned to an exact
    version, or something looks like a secret.
 3. If you changed `code-standard`, run its tests: `uv run --no-project --with pytest pytest`.
+   To check that a plugin still helps agents, run its evals ([evals/README.md](evals/README.md)).
 4. Commit through a pull request.
 5. Release: move the `stable` tag to the new commit (`git tag -f stable && git push -f origin stable`).
    Rollback: move it back.
