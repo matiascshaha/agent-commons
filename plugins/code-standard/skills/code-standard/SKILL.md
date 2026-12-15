@@ -60,8 +60,7 @@ they are firmer than the rest.
     most of its methods use. A class with one method and no data is just a function.
 - **Length is a signal, not a limit.** Split a file or function when each part can be
   understood without the other. If a reader would flip between the pieces, leave it whole.
-- **No comments or docstrings.** Make the names and structure say it instead, because agents'
-  comments tend to repeat the code or go stale. Tool markers like `# noqa` are fine.
+- **No code comments or docstrings.** Tool markers like `# noqa` are fine.
 - **In a framework, library or area you don't know well, follow its usual conventions** for
   layout, names and patterns. People who know the tool will find their way around, and its
   docs and examples will match the code.
