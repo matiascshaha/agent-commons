@@ -7,8 +7,8 @@ score both. They use the same task format and framework as the virtual departmen
 
 ## How a trial runs
 
-1. Inspect starts a fresh sandbox from `Dockerfile`, copies in the task's app, and makes it a
-   git repo with one commit.
+1. Inspect starts a fresh sandbox from `compose.yaml` and `Dockerfile`, copies in the task's app,
+   and makes it a git repo with one commit.
 2. A solver works the task:
    - `claude`: Claude Code in the app, given the request. With `-T plugin=true` the task's
      plugin is installed as skills, and Claude Code decides when to read them, as it would for
@@ -34,16 +34,51 @@ Run both after adding or changing a task: if the reference solution fails, the t
 is broken; if doing nothing passes, a grader can be passed without doing the work. Inspect
 starts and removes the sandboxes itself; it needs Docker Desktop to be running.
 
-The real comparison needs `ANTHROPIC_API_KEY` in the environment, from wherever you keep it.
-`--model` is the model Claude Code runs on:
+The real comparison runs Claude Code twice, with the plugin and without it. It runs on an API
+key or on your own Claude plan.
 
+### With an API key
+
+Put `ANTHROPIC_API_KEY` in the environment, from wherever you keep it. With the key in the
+macOS Keychain, stored once with `security add-generic-password -a "$USER" -s anthropic-api-key -w`
+(it asks for the key without showing it):
+
+    export ANTHROPIC_API_KEY=$(security find-generic-password -s anthropic-api-key -w)
     inspect eval evals/plugins.py -T plugin=true --model anthropic/claude-opus-5-5    # with the plugin
     inspect eval evals/plugins.py -T plugin=false --model anthropic/claude-opus-5-5   # without it
-    inspect view                                                                      # scores and transcripts
 
-The key stays on your machine: Claude Code's calls go through Inspect's agent bridge, a proxy in
-the sandbox, which is also how every call ends up in the log with tokens and timing. Logs go to
-`logs/`.
+`--model` is the model Claude Code runs on. The key stays on your machine: Claude Code's calls
+go through Inspect's agent bridge, a proxy in the sandbox, which is also how every call ends up
+in the log with tokens and timing.
+
+### With your own Claude plan
+
+For your own experiments, Claude Code can run on your paid Claude plan instead. Create a token
+once with `claude setup-token`, which needs the Claude Code command line
+([setup](https://code.claude.com/docs/en/setup)): it opens the browser to sign in, then prints
+the token. Store it; the second command asks for the token without showing it:
+
+    claude setup-token
+    security add-generic-password -a "$USER" -s claude-plan-token -w
+
+Then:
+
+    export CLAUDE_CODE_OAUTH_TOKEN=$(security find-generic-password -s claude-plan-token -w)
+    inspect eval evals/plugins.py -T plan=true -T plugin=true --model mockllm/model    # with the plugin
+    inspect eval evals/plugins.py -T plan=true -T plugin=false --model mockllm/model   # without it
+
+`mockllm/model` is only there because Inspect wants a model; nothing calls it. What is
+different from a run with an API key:
+- **It uses up your plan's limits**, the same ones Claude Code uses.
+- **The token is inside the sandbox**, where Claude Code can read it. Use it only on tasks you trust.
+- **Inspect sees no model calls.** The log has Claude Code's own transcript instead, and each
+  sample's metadata has its turns, tokens and cost (an estimate at API prices).
+- `-T claude_model=...` picks the model (default `claude-opus-5-5`), and `-T minutes=...` how long
+  one run may take (default 20).
+
+### The results
+
+`inspect view` opens the scores and transcripts in your browser. Logs go to `logs/`.
 
 Options: `-T trials=5` sets the attempts per task (default 3), and `-T tasks=add-wishlist` runs
 only some tasks. The results show each grader's mean, pass@k (at least one of the k trials

@@ -10,4 +10,3 @@ ENV PYTHONUNBUFFERED=1
 RUN useradd --create-home --uid 1000 agent && mkdir -p /work && chown agent /work
 USER agent
 WORKDIR /home/agent
-CMD ["tail", "-f", "/dev/null"]
