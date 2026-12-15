@@ -3,14 +3,6 @@
 import sqlite3
 
 
-def customer_exists(conn, customer_id):
-    return conn.execute("SELECT 1 FROM customers WHERE id = ?", (customer_id,)).fetchone() is not None
-
-
-def product_exists(conn, product_id):
-    return conn.execute("SELECT 1 FROM products WHERE id = ?", (product_id,)).fetchone() is not None
-
-
 def save_item(conn, customer_id, product_id):
     """Put the product on the wishlist. False if it was already there."""
     try:
@@ -21,10 +13,7 @@ def save_item(conn, customer_id, product_id):
     return True
 
 
-def items_of_customer(conn, customer_id):
-    rows = conn.execute(
-        "SELECT products.id AS product_id, products.title, products.price_cents FROM wishlist_items "
-        "JOIN products ON products.id = wishlist_items.product_id WHERE wishlist_items.customer_id = ? ORDER BY wishlist_items.id",
-        (customer_id,),
-    )
-    return [dict(row) for row in rows]
+def products_of_customer(conn, customer_id):
+    """The ids of the products on the customer's wishlist, in the order they were added."""
+    rows = conn.execute("SELECT product_id FROM wishlist_items WHERE customer_id = ? ORDER BY id", (customer_id,))
+    return [row["product_id"] for row in rows]

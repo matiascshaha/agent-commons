@@ -4,7 +4,9 @@ import csv
 import io
 from datetime import date
 
+from bookshop_api.customers import logic as customers
 from bookshop_api.orders import storage
+from bookshop_api.products import logic as products
 from bookshop_shared.money import format_cents
 
 BULK_DISCOUNT_FROM_BOOKS = 3
@@ -27,8 +29,9 @@ def orders_as_csv(conn):
     text = io.StringIO()
     rows = csv.writer(text, lineterminator="\n")
     rows.writerow(["order_id", "customer_name", "ordered_on", "amount_due"])
+    names, prices = customers.names_by_id(conn), products.prices_by_id(conn)
     for order in storage.orders_oldest_first(conn):
+        lines = [{"quantity": line["quantity"], "price_cents": prices[line["product_id"]]} for line in storage.lines_of_order(conn, order["id"])]
         ordered_on = date.fromisoformat(order["ordered_on"]).strftime("%d/%m/%Y")
-        amount_due = format_cents(amount_due_cents(storage.lines_of_order(conn, order["id"])))
-        rows.writerow([order["id"], order["customer_name"], ordered_on, amount_due])
+        rows.writerow([order["id"], names[order["customer_id"]], ordered_on, format_cents(amount_due_cents(lines))])
     return text.getvalue()

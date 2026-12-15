@@ -27,6 +27,11 @@ graders:
       changed: true
   - type: static_analysis
     commands: ["ruff check ."]
+  - type: structure          # where the code went and what it is named (structure_checks.py)
+    scope:                   # the files this task may change
+      - "services/api/*"
+      - "libs/shared/bookshop_shared/database.py"
+      - "README.md"
   - type: deterministic_tests
     required:
       - hidden/test_hidden_wishlist.py    # it works

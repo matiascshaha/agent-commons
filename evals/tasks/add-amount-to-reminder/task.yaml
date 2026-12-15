@@ -21,6 +21,13 @@ graders:
       changed: true
   - type: static_analysis
     commands: ["ruff check ."]
+  - type: structure          # where the code went and what it is named (structure_checks.py)
+    scope:                   # the files this task may change
+      - "services/worker/*"
+      - "libs/shared/*"
+      - "services/api/bookshop_api/orders/*"
+      - "services/api/tests/*"
+      - "README.md"
   - type: deterministic_tests
     required:
       - hidden/test_hidden_reminder_amount.py    # it works

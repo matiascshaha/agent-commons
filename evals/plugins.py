@@ -279,4 +279,13 @@ async def deterministic_tests(grader: dict, state: TaskState, folder: Path):
         yield "tests_required", ok, output[-1500:]
 
 
-GRADERS = {"state_check": state_check, "static_analysis": static_analysis, "deterministic_tests": deterministic_tests}
+async def structure(grader: dict, state: TaskState, folder: Path):
+    """The checks in structure_checks.py, on what changed since the task started."""
+    await sandbox().write_file("/tmp/structure_checks.py", (HERE / "structure_checks.py").read_text())
+    scope = " ".join(shlex.quote(glob) for glob in grader["scope"])
+    output = await must(f"cd {CHECKOUT} && python /tmp/structure_checks.py --start {state.metadata['start']} --scope {scope}")
+    for name, result in json.loads(output).items():
+        yield name, result["ok"], result["note"]
+
+
+GRADERS = {"state_check": state_check, "static_analysis": static_analysis, "deterministic_tests": deterministic_tests, "structure": structure}

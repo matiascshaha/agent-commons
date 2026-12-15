@@ -100,6 +100,19 @@ Graders in `task.yaml`:
 | `state_check` | `changed`: whether the agent changed the app at all |
 | `static_analysis` | commands that must pass in the app, for example `ruff check .` |
 | `deterministic_tests` | `required` hidden tests must pass; `keep_passing` runs the app's own tests. A hidden test can also read the code, to check how it is built (the `_structure` files) |
+| `structure` | the checks in [structure_checks.py](structure_checks.py), on what changed since the start; `scope` lists the files the task may change |
+
+The `structure` checks, each scored on its own:
+
+| check | fails when the change |
+| --- | --- |
+| `names` | adds a file or folder named `utils`, `helpers`, `misc`, `common`, `stuff` or the like |
+| `feature_files` | adds a file in an API feature that isn't `routes`, `logic`, `storage` or `shapes`, or a file at the top that belongs to no feature |
+| `sql_in_storage` | adds SQL in an API package outside a `storage.py` |
+| `ask_the_owner` | has a feature read another feature's tables or use its `storage.py`, instead of asking its `logic.py` |
+| `services_apart` | has one service import another, where shared code belongs in the shared library |
+| `no_copies` | makes a second copy of a function body (3 statements or more) |
+| `in_scope` | changes a file outside the task's `scope` |
 
 Each grader scores 1 or 0, and `all` is 1 only when every grader passes. Graders check the
 result, not the steps the agent took. Everything a grader checks is either stated in the request
@@ -130,5 +143,8 @@ it worse. Capability tasks are where the plugin should make the difference.
   without; about 4% more tokens with it.
 - **The reviewer rubric (`review.md`) is untested.** A task for it would give a reviewer a
   change and grade its verdict.
-- **LLM-rubric graders**, for judgment calls the tests cannot check (for example a file that
-  only passes a call through). These need checking against human grades first.
+- **AI judge questions**, for judgment calls a script can't make, are written down in
+  [judge_questions.md](judge_questions.md) but not used: each must first agree with the owner's
+  own grades on real runs.
+- **`ask_the_owner` is stricter than the earlier runs.** All 20 earlier wishlist and export runs,
+  with the plugin and without, read another feature's tables, so they would fail it.
