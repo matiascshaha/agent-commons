@@ -1,6 +1,6 @@
 ---
 name: code-standard
-description: How this owner wants code organized, covering where files go, what they are named, and when to add a file, folder, helper or layer. Use when writing, moving, renaming or reviewing code, and before creating a file or folder.
+description: How this owner wants code organized, covering where files go, what they are named, and when to add a file, folder, class, helper or layer. Use when writing, moving, renaming or reviewing code, and before creating a file or folder.
 ---
 
 # Code standard
@@ -9,27 +9,49 @@ The owner wants to guess where something lives before looking, and to understand
 once there. When two options both seem fine, take the simpler one: fewer files, fewer layers,
 fewer names to learn.
 
-## Where things go and what they're called
+## Rules
 
-The owner cares about this most, so it is firmer than the rest.
+The first nine, on where things go and what they're called, matter most to the owner, so
+they are firmer than the rest.
 
-Name files and folders in full words after what they provide, specific enough to guess the
-contents: `invoice_totals`, not `helpers`. If no specific name fits, the grouping is wrong, so
-regroup instead of settling for a vague name.
-
-Put code next to the one thing that uses it, and move it up only when a second thing needs
-it. Code that more than one service needs lives once, in the project's shared library, and
-each service uses it from there. Copies in separate services drift apart, and nobody notices
-until they disagree.
-
-Add to an existing file when a maintainer would look for the code there. A new file is for a
-distinct idea that earns its own name. A new top-level folder changes the project's shape, so
-ask whoever owns the architecture.
-
-## Size
-
-Length is a signal, not a limit. Split a file or function when each part can be understood
-without the other. If a reader would flip between the pieces, leave it whole.
+- **Readable means guessable at every level.** The top-level folders say what the project
+  does, a folder's file names say what it holds, and a file shows what it provides first and
+  the details below.
+- **Name files and folders in full words after what they provide**, specific enough to guess
+  the contents: `invoice_totals`, not `helpers`. If no specific name fits, the grouping is
+  wrong, so regroup instead of settling for a vague name.
+- **Group by feature, not by kind of file**, so a feature's routes, logic and storage sit
+  together. A change to one feature then stays in one folder.
+- **Add to an existing file when a maintainer would look for the code there.** A new file is
+  for a distinct idea that earns its own name.
+- **Add a folder only when a group of files clearly belongs together and has a specific
+  name.** A new top-level folder changes the project's shape, so ask whoever owns the
+  architecture.
+- **Put code next to the one thing that uses it, and move it up only when a second thing
+  needs it.** Code moved early gets shaped for the wrong use.
+- **Code that more than one service needs lives once, in the project's shared library.**
+  Copies in separate services drift apart, and nobody notices until they disagree.
+- **Code that isn't tied to this project and would help other repos belongs in the commons
+  library.** Suggest the move to the owner instead of making it, because every repo shares
+  that library.
+- **A feature gets another feature's data by asking that feature's `logic.py`, never by
+  querying its tables.** Then a feature can change how it stores data without breaking the
+  others.
+- **A function's name covers everything it does.** If it changes something the name doesn't
+  mention, or a true/false argument switches it between two behaviors, split or rename it,
+  because readers trust the name.
+- **Start with a function. Use a class only when several functions share state that must stay
+  in step.** A class with one method besides its constructor should be a function, because a
+  class is one more thing to learn.
+- **Length is a signal, not a limit.** Split a file or function when each part can be
+  understood without the other. If a reader would flip between the pieces, leave it whole.
+- **No comments or docstrings.** Make the names and structure say it instead, because agents'
+  comments tend to repeat the code or go stale. Tool markers like `# noqa` are fine.
+- **In a framework, library or area you don't know well, follow its usual conventions** for
+  layout, names and patterns. People who know the tool will find their way around, and its
+  docs and examples will match the code.
+- **Go against a convention only for a reason you can name**, and write the reason in the
+  architecture record or the commit message.
 
 ## Gotchas
 
@@ -48,7 +70,6 @@ without the other. If a reader would flip between the pieces, leave it whole.
 
 - A layout to follow, as a small real project: [examples/](examples/)
 - Command-line tools and setup scripts: [cli.md](cli.md)
-- Reviewing someone else's change: [review.md](review.md)
 - The automatic checks: `python <this folder>/checks/check.py [--layout api] <package folder>`.
   Run them on the package you changed. They block on vague names, on features reaching into
   each other and on loops, and they warn about size.

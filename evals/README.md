@@ -141,8 +141,6 @@ it worse. Capability tasks are where the plugin should make the difference.
   three runs per arm, outside Inspect, with the agent told to read the guide) found:
   regression tasks 9 of 9 with and without the plugin; capability tasks 6 of 6 with, 0 of 6
   without; about 4% more tokens with it.
-- **The reviewer rubric (`review.md`) is untested.** A task for it would give a reviewer a
-  change and grade its verdict.
 - **AI judge questions**, for judgment calls a script can't make, are written down in
   [judge_questions.md](judge_questions.md) but not used: each must first agree with the owner's
   own grades on real runs.

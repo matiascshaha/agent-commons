@@ -8,8 +8,6 @@ from its own idea of best practice. Only the owner of this repo changes it.
 - **A guide** (`SKILL.md`): the owner's opinions on where code goes and what it is called, and
   the mistakes agents keep making. It is short on purpose. It leaves out what a model already
   does well.
-- **A rubric** (`review.md`): the questions a reviewer asks of a change, for what only a
-  reader can judge.
 - **Checks** (`checks/check.py`): a script for what a machine can decide. It covers Python and
   needs only Python 3.10 or newer.
 - **An example** (`examples/`): a small real project for each type of layout. So far: a
