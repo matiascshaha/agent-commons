@@ -1,51 +1,75 @@
 ---
 name: code-standard
-description: The one definition of good code for every project, covering names, folders, file size, ownership and reuse. Use whenever you write, move, rename or review code, and before you create a new file or folder.
+description: How this owner wants code organized, covering where files go, what they are named, and when to add a file, folder, class, helper or layer. Use when writing, moving, renaming or reviewing code, and before creating a file or folder.
 ---
 
 # Code standard
 
-The goal is that anyone can guess where something is before they look, in any project and
-whoever wrote it. That only works if every session follows the same rules, so follow these
-over your own preference and over older code in the repo that does it differently.
+The owner wants to guess where something lives before looking, and to understand it quickly
+once there. When two options both seem fine, take the simpler one: fewer files, fewer layers,
+fewer names to learn.
 
-1. **Name files and folders after what the product does.** Use words the owner would say out
-   loud, like `chat` or `matching`. A name that needs opening to understand is the wrong name.
-2. **Never name anything `utils`, `helpers`, `common` or `misc`.** Those names fit any code, so
-   they collect all of it and nobody can find it again.
-3. **One job per file.** If describing a file needs "and", or the file needs divider comments,
-   split it. A class or function has one job too.
-4. **Search before you write.** Look for code that already does it, and reuse or extend that.
-   A second copy starts to differ from the first on the next change.
-5. **Each model and piece of logic has one owner.** Others import it from the owner, however
-   many there are. Being used twice is not a reason to move it. Only what belongs to no
-   feature (money, a page of results) goes in `shared/`. What another service or repo also
-   needs goes in the project's shared library.
-6. **Use the framework's standard layout where it has one.** People and agents already know it.
+## Rules
 
-Stay flat until it hurts: split a folder at around ten files, and do not add a folder for one
-or two.
+The first nine, on where things go and what they're called, matter most to the owner, so
+they are firmer than the rest.
 
-## Layouts
+- **Readable means guessable at every level.** The top-level folders say what the project
+  does, a folder's file names say what it holds, and a file shows what it provides first and
+  the details below.
+- **Name files and folders in full words after what they provide**, specific enough to guess
+  the contents: `invoice_totals`, not `helpers`. If no specific name fits, the grouping is
+  wrong, so regroup instead of settling for a vague name.
+- **Group by feature, not by kind of file**, so a feature's routes, logic and storage sit
+  together. A change to one feature then stays in one folder.
+- **Add to an existing file when a maintainer would look for the code there.** A new file is
+  for a distinct idea that earns its own name.
+- **Add a folder only when a group of files clearly belongs together and has a specific
+  name.** A new top-level folder changes the project's shape, so ask whoever owns the
+  architecture.
+- **Put code next to the one thing that uses it, and move it up only when a second thing
+  needs it.** Code moved early gets shaped for the wrong use.
+- **Code that more than one service needs lives once, in the project's shared library.**
+  Copies in separate services drift apart, and nobody notices until they disagree.
+- **Code that isn't tied to this project and would help other repos belongs in the commons
+  library.** Suggest the move to the owner instead of making it, because every repo shares
+  that library.
+- **A feature gets another feature's data by asking that feature's `logic.py`, never by
+  querying its tables.** Then a feature can change how it stores data without breaking the
+  others.
+- **A function's name covers everything it does.** If it changes something the name doesn't
+  mention, or a true/false argument switches it between two behaviors, split or rename it,
+  because readers trust the name.
+- **Start with a function. Use a class only when several functions share state that must stay
+  in step.** A class with one method besides its constructor should be a function, because a
+  class is one more thing to learn.
+- **Length is a signal, not a limit.** Split a file or function when each part can be
+  understood without the other. If a reader would flip between the pieces, leave it whole.
+- **No comments or docstrings.** Make the names and structure say it instead, because agents'
+  comments tend to repeat the code or go stale. Tool markers like `# noqa` are fine.
+- **In a framework, library or area you don't know well, follow its usual conventions** for
+  layout, names and patterns. People who know the tool will find their way around, and its
+  docs and examples will match the code.
+- **Go against a convention only for a reason you can name**, and write the reason in the
+  architecture record or the commit message.
 
-Read the one for the type of project you are in:
+## Gotchas
 
-- A Python API: [layouts/api.md](layouts/api.md)
+- Agents copy the pattern in nearby code. Read the project's architecture record first (where
+  its design decisions are written down), because some of that code is marked as the old way.
+- Agents add things nobody asked for: an option, a helper used once, handling for a case that
+  can't happen. Leave them out.
+- Agents write a new function when one already exists. Search this service and the shared
+  library before writing.
+- A file that gains one job per task ends up doing five. The moment to ask where code belongs
+  is when you add a second job to a file.
+- Code that looks alike isn't always duplication. Merge two pieces only if one rule change
+  would force both to change.
 
-For any other type, follow the rules above and the framework's own layout.
+## More
 
-## Checks
-
-`checks/check.py` finds what a machine can decide. Run it on the package you changed, before
-you say you are done:
-
-    python <this skill's folder>/checks/check.py [--layout api] <package folder>
-
-Fix the code, not the check. Splitting a file in two just to get under the limit is not a fix
-either: split it where the jobs divide. If a rule looks wrong for this case, leave the code as
-the rule asks and tell whoever gave you the task.
-
-## When the standard leaves something open
-
-Follow the project's recorded decisions. If there is none, ask whoever owns the architecture
-rather than choosing silently, because the next session would choose differently.
+- A layout to follow, as a small real project: [examples/](examples/)
+- Command-line tools and setup scripts: [cli.md](cli.md)
+- The automatic checks: `python <this folder>/checks/check.py [--layout api] <package folder>`.
+  Run them on the package you changed. They block on vague names, on features reaching into
+  each other and on loops, and they warn about size.

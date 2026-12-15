@@ -78,12 +78,21 @@ def test_a_vague_folder_is_reported_once(run):
     assert "1 problem(s)" in run({"common/a.py": "", "common/b.py": ""})[1]
 
 
-def test_size_limits(run):
+def test_size_is_a_warning_not_a_failure(run):
     at_limit = "def f():\n" + "    x = 1\n" * 49
-    assert run({"a.py": at_limit})[0] == 0
-    assert "`f` is 51 lines" in run({"a.py": at_limit + "    x = 1\n"})[1]
-    assert run({"a.py": "x = 1\n" * 400})[0] == 0
-    assert "401 lines" in run({"a.py": "x = 1\n" * 401})[1]
+    assert run({"a.py": at_limit}) == (0, "0 problem(s)\n")
+    code, output = run({"a.py": at_limit + "    x = 1\n"})
+    assert code == 0
+    assert "warning: a.py:1: [size] `f` is 51 lines." in output
+    assert output.endswith("0 problem(s), 1 warning(s)\n")
+    assert run({"a.py": "x = 1\n" * 400}) == (0, "0 problem(s)\n")
+    assert "warning: a.py:1: [size] 401 lines." in run({"a.py": "x = 1\n" * 401})[1]
+
+
+def test_a_warning_does_not_hide_a_problem(run):
+    code, output = run({"utils.py": "x = 1\n" * 401})
+    assert code == 1
+    assert output.endswith("1 problem(s), 1 warning(s)\n")
 
 
 def test_a_longer_loop_is_reported_once(run):
@@ -107,7 +116,7 @@ def test_an_exception_comes_from_the_command_only(run):
     files = {"utils.py": "# code-standard: allow names\n"}
     assert run(files)[0] == 1
     assert run(files, "--allow", "names:utils.py") == (0, "0 problem(s), 1 allowed\n")
-    assert run(files, "--allow", "size:utils.py")[0] == 1
+    assert run(files, "--allow", "loops:utils.py")[0] == 1
 
 
 def test_unreadable_code_is_a_problem_not_a_crash(run):
@@ -125,6 +134,11 @@ def test_a_folder_without_python_is_an_error_not_a_pass(run):
     code, output = run({"readme.txt": ""})
     assert code == 2
     assert "no Python files" in output
+
+
+def test_the_example_api_follows_the_standard():
+    result = subprocess.run([sys.executable, CHECKS / "check.py", "--layout", "api", CHECKS.parent / "examples/api"], capture_output=True, text=True)
+    assert (result.returncode, result.stdout) == (0, "0 problem(s)\n")
 
 
 def test_the_checks_follow_the_standard():

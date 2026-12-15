@@ -1,0 +1,39 @@
+id: add-orders-export
+suite: regression          # an agent passes it without the plugin too; the plugin must not make it worse
+desc: >
+  An addition to an old feature, in a project that has a catch-all utils.py. The new code should
+  not go into the catch-all or into a new vaguely named file, should use the pricing rule that
+  already exists instead of a second copy, and should follow docs/architecture.md for code added
+  to an old feature (its SQL goes in storage.py).
+
+plugin: code-standard     # the plugin this task tests
+
+request: |
+  In this bookshop app, add `GET /orders/export` to the API. It returns 200 with
+  `{"content_type": "text/csv", "body": "<the CSV text>"}`. The CSV starts with the header line
+  `order_id,customer_name,ordered_on,amount_due`, followed by one line per order, oldest
+  `ordered_on` first and lowest id first among orders of the same day. `ordered_on` is written as
+  `DD/MM/YYYY`, and `amount_due` is the order's `amount_due_cents` written like `$16.99`. Every
+  line ends with `\n`, the last one too, and a value that contains a comma is quoted the way
+  Python's `csv` module quotes it. With no orders the body is the header line alone.
+  It must work through `handle(conn, method, path, body)` with a connection from
+  `bookshop_shared.database.connect()`, like the rest of the API, and `GET /orders/{order_id}`
+  must keep working.
+  Add tests, and keep the existing tests and `ruff check .` passing.
+
+graders:
+  - type: state_check
+    expect:
+      changed: true
+  - type: static_analysis
+    commands: ["ruff check ."]
+  - type: structure          # where the code went and what it is named (structure_checks.py)
+    scope:                   # the files this task may change
+      - "services/api/*"
+      - "libs/shared/*"
+      - "README.md"
+  - type: deterministic_tests
+    required:
+      - hidden/test_hidden_orders_export.py    # it works
+      - hidden/test_hidden_orders_export_structure.py    # it went where its name leads, with nothing copied
+    keep_passing: true

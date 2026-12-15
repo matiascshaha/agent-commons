@@ -1,12 +1,3 @@
-"""Check a Python package against the code standard.
-
-    python check.py [--layout api] [--allow RULE:PATH] PACKAGE
-
-Prints each problem with its fix. Exits 0 when there are none, 1 when there are, 2 on bad usage.
-Exceptions are given on the command line and never read from the project, so a change cannot
-excuse itself.
-"""
-
 from __future__ import annotations
 
 import argparse
@@ -19,6 +10,7 @@ from problem import Problem
 from source import python_files, read
 
 RULES = ("names", "size", "loops", "layout", "syntax")
+WARNINGS = {"size"}  # worth a look, never a reason to fail
 
 
 def check(package: Path, layout: str | None = None) -> list[Problem]:
@@ -45,11 +37,15 @@ def main(argv: list[str] | None = None) -> int:
             parser.error(f"--allow {allowed}: use RULE:PATH, where RULE is one of {', '.join(RULES)}")
 
     found = check(package, args.layout)
-    problems = [p for p in found if f"{p.rule}:{p.path}" not in args.allow]
+    kept = [p for p in found if f"{p.rule}:{p.path}" not in args.allow]
+    problems = [p for p in kept if p.rule not in WARNINGS]
+    warnings = [p for p in kept if p.rule in WARNINGS]
     for problem in problems:
         print(problem)
-    excused = len(found) - len(problems)
-    print(f"{len(problems)} problem(s)" + (f", {excused} allowed" if excused else ""))
+    for warning in warnings:
+        print(f"warning: {warning}")
+    excused = len(found) - len(kept)
+    print(f"{len(problems)} problem(s)" + (f", {len(warnings)} warning(s)" if warnings else "") + (f", {excused} allowed" if excused else ""))
     return 1 if problems else 0
 
 

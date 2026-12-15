@@ -1,5 +1,3 @@
-"""Checks for any Python package: names, sizes and loops."""
-
 from __future__ import annotations
 
 import ast
@@ -9,8 +7,8 @@ from pathlib import Path
 from problem import Problem
 from source import Module, exists
 
-MAX_FILE_LINES = 400
-MAX_FUNCTION_LINES = 50
+LONG_FILE_LINES = 400  # where a warning starts; not a limit
+LONG_FUNCTION_LINES = 50
 VAGUE_NAMES = {"util", "utils", "helper", "helpers", "common", "misc"}
 
 
@@ -27,17 +25,16 @@ def check_names(modules: list[Module]) -> Iterator[Problem]:
 
 def check_size(modules: list[Module]) -> Iterator[Problem]:
     for module in modules:
-        if module.lines > MAX_FILE_LINES:
-            yield Problem("size", module.path, 1, f"{module.lines} lines (limit {MAX_FILE_LINES}).", "split it where its jobs divide, one job per file.")
+        if module.lines > LONG_FILE_LINES:
+            yield Problem("size", module.path, 1, f"{module.lines} lines.", "if it does more than one job, split it where the jobs divide. If it reads as one thing, leave it.")
         for node in ast.walk(module.tree):
             if isinstance(node, ast.FunctionDef | ast.AsyncFunctionDef):
                 lines = (node.end_lineno or node.lineno) - node.lineno + 1
-                if lines > MAX_FUNCTION_LINES:
-                    yield Problem("size", module.path, node.lineno, f"`{node.name}` is {lines} lines (limit {MAX_FUNCTION_LINES}).", "move each step into a function named after what it does.")
+                if lines > LONG_FUNCTION_LINES:
+                    yield Problem("size", module.path, node.lineno, f"`{node.name}` is {lines} lines.", "pull out a part only if it makes sense without the rest. If it reads top to bottom, leave it.")
 
 
 def check_loops(modules: list[Module], package: Path) -> Iterator[Problem]:
-    """Loops between the package's top-level folders and files."""
     uses: dict[str, dict[str, tuple[str, int]]] = {}
     for module in modules:
         user = module.parts[0]

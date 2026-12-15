@@ -1,0 +1,8 @@
+# One trial's sandbox. Inspect starts a fresh copy for every trial and removes it afterwards.
+# Unlike Inspect's default, it can reach the internet: Claude Code on a Claude plan calls
+# Anthropic from inside it.
+services:
+  default:
+    build: .
+    init: true
+    command: ["tail", "-f", "/dev/null"]

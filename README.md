@@ -19,7 +19,7 @@ and each has its own README. An agent lists exactly the plugins it needs.
 | --- | --- |
 | `requirements-doc` | Write or update a requirements doc in our structure. |
 | `code-review` | Review a change and give a verdict the author can act on. |
-| `code-standard` | One definition of good code: short rules, a layout per type of project, and checks a machine can run. |
+| `code-standard` | One definition of good code: a short guide, a rubric for reviewers, checks a machine can run, and an example layout. |
 | `testing` | Write and run tests, and report failures precisely. |
 | `system-design` | Design the structure so a team can build in parallel without duplicated logic. |
 | `first-principles` | Reason from the goal and constraints instead of the nearest pattern. Opt-in: recent models reason well on their own, and forcing a recipe can cost more without helping. |
@@ -76,6 +76,7 @@ folder (for example the Claude Agent SDK's `plugins` option).
    stale, a plugin or skill breaks the standard, an MCP server is not pinned to an exact
    version, or something looks like a secret.
 3. If you changed `code-standard`, run its tests: `uv run --no-project --with pytest pytest`.
+   To check that a plugin still helps agents, run its evals ([evals/README.md](evals/README.md)).
 4. Commit through a pull request.
 5. Release: move the `stable` tag to the new commit (`git tag -f stable && git push -f origin stable`).
    Rollback: move it back.

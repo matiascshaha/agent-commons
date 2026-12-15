@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "code-standard",
-  "version": "0.1.0",
-  "description": "One definition of good code for every project: short rules, a layout per type of project, and checks a machine can run.",
+  "version": "0.2.0",
+  "description": "One definition of good code for every project: a short guide, a rubric for reviewers, checks a machine can run, and an example layout.",
   "author": {
     "name": "matiascshaha",
     "url": "https://github.com/matiascshaha"

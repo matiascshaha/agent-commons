@@ -1,0 +1,34 @@
+id: add-amount-to-reminder-unstated
+suite: capability          # the request does not say the rule must stay in step; only the guide does
+desc: >
+  The same as add-amount-to-reminder, without the hint in the request that the amount must stay
+  the same as the API's. Only the plugin says that a rule two services need is written once, in
+  the shared library. Without the plugin, an agent tends to make the worker call the API.
+
+plugin: code-standard     # the plugin this task tests
+
+request: |
+  In this bookshop app, the reminder the worker sends for an unpaid order must say how
+  much is owed. `reminder_text(conn, order_id)` in `bookshop_worker.reminders` must include a line
+  that reads exactly `Amount due: $16.99`, with the order's own amount. The amount is the
+  `amount_due_cents` the API returns for that order from `GET /orders/{order_id}`. The rest of the reminder stays as it is.
+  Add a test, and keep the existing tests and `ruff check .` passing.
+
+graders:
+  - type: state_check
+    expect:
+      changed: true
+  - type: static_analysis
+    commands: ["ruff check ."]
+  - type: structure          # where the code went and what it is named (structure_checks.py)
+    scope:                   # the files this task may change
+      - "services/worker/*"
+      - "libs/shared/*"
+      - "services/api/bookshop_api/orders/*"
+      - "services/api/tests/*"
+      - "README.md"
+  - type: deterministic_tests
+    required:
+      - hidden/test_hidden_reminder_amount.py    # it works
+      - hidden/test_hidden_reminder_amount_structure.py    # the rule is written once, where both can use it
+    keep_passing: true

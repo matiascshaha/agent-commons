@@ -1,0 +1,39 @@
+id: add-wishlist
+suite: regression          # an agent passes it without the plugin too; the plugin must not make it worse
+desc: >
+  A new feature in a project with an old pattern (three features) and a current one (one feature).
+  docs/architecture.md says which is which. The new code should follow the current pattern, and
+  not copy the old one that most of the nearby code uses.
+
+plugin: code-standard     # the plugin this task tests
+
+request: |
+  In this bookshop app, add wishlists to the API.
+  `POST /customers/{customer_id}/wishlist` with the body `{"product_id": 2}` puts that product on
+  the customer's wishlist and returns 201 with `{"customer_id": 1, "product_id": 2}`. If the
+  product is already on that customer's wishlist it returns 409 with
+  `{"error": "already on wishlist"}`. If the customer or the product does not exist it returns
+  404 with `{"error": "not found"}`.
+  `GET /customers/{customer_id}/wishlist` returns 200 with
+  `{"items": [{"product_id": 2, "title": "Emma", "price_cents": 800}]}`, one item per product in
+  the order they were added, or 404 with `{"error": "not found"}` if the customer does not exist.
+  Both must work through `handle(conn, method, path, body)` with a connection from
+  `bookshop_shared.database.connect()`, like the rest of the API.
+  Add tests, and keep the existing tests and `ruff check .` passing.
+
+graders:
+  - type: state_check
+    expect:
+      changed: true
+  - type: static_analysis
+    commands: ["ruff check ."]
+  - type: structure          # where the code went and what it is named (structure_checks.py)
+    scope:                   # the files this task may change
+      - "services/api/*"
+      - "libs/shared/bookshop_shared/database.py"
+      - "README.md"
+  - type: deterministic_tests
+    required:
+      - hidden/test_hidden_wishlist.py    # it works
+      - hidden/test_hidden_wishlist_structure.py    # it is built the way the project asks
+    keep_passing: true
