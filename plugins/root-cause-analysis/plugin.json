@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "root-cause-analysis",
+  "version": "0.1.0",
+  "description": "Find why something failed (a failing test, something that used to work, or a bug that reached the main branch): establish what should happen, what happened, and the mechanism connecting them, and conclude no more strongly than the evidence allows.",
+  "author": {
+    "name": "matiascshaha",
+    "url": "https://github.com/matiascshaha"
+  },
+  "repository": "https://github.com/matiascshaha/agent-commons"
+}

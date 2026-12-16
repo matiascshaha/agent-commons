@@ -1,0 +1,10 @@
+{
+  "name": "incident-report",
+  "version": "0.1.0",
+  "description": "Report an incident (a merged change that broke something), see it diagnosed and fixed, and find which check before merging should have caught it.",
+  "author": {
+    "name": "matiascshaha",
+    "url": "https://github.com/matiascshaha"
+  },
+  "repository": "https://github.com/matiascshaha/agent-commons"
+}
