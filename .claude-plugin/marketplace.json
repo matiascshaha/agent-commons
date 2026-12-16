@@ -23,9 +23,19 @@
       "description": "Reason from the goal and constraints instead of the nearest familiar pattern. Opt-in: recent models reason well on their own, so load it only when you want the recipe."
     },
     {
+      "name": "incident-report",
+      "source": "./plugins/incident-report",
+      "description": "Report an incident (a merged change that broke something), see it diagnosed and fixed, and find which check before merging should have caught it."
+    },
+    {
       "name": "requirements-doc",
       "source": "./plugins/requirements-doc",
       "description": "Write or update a requirements doc in our structure: goals, numbered requirements, acceptance criteria, statuses, alternatives, risks and open questions."
+    },
+    {
+      "name": "root-cause-analysis",
+      "source": "./plugins/root-cause-analysis",
+      "description": "Find why something failed (a failing test, something that used to work, or a bug that reached the main branch): establish what should happen, what happened, and the mechanism connecting them, and conclude no more strongly than the evidence allows."
     },
     {
       "name": "system-design",
