@@ -1,21 +1,13 @@
 # agent-commons
 
-Shared skills and MCP servers for every agent and product, whatever AI provider it runs on.
-
-The commons follows [Agent Plugins 1.0](https://github.com/agentplugins/agent-plugins-spec),
-an open, vendor-neutral standard for packaging skills and MCP servers. Codex reads it as is.
-Claude Code reads its own files (`.claude-plugin/plugin.json`, `.mcp.json`), which are
-generated from the standard ones by `vd commons build`. One catalog,
-`.claude-plugin/marketplace.json`, is read by both Claude Code and Codex.
+Shared skills for every agent and product, whatever AI provider it runs on. Each skill is a folder
+with a `SKILL.md`, in the open [Agent Skills](https://agentskills.io) format.
 
 ## What's in it
 
-One plugin per job, kept small, in the same shape as Anthropic's
-[official marketplace](https://github.com/anthropics/claude-plugins-official): each plugin is
-named in kebab-case after what it does, a plugin with one skill names the skill after itself,
-and each has its own README. An agent lists exactly the plugins it needs.
+One skill per job, kept small. Each is in `plugins/<name>/skills/<name>/`.
 
-| Plugin | What it gives an agent |
+| Skill | What it gives an agent |
 | --- | --- |
 | `requirements-doc` | Write or update a requirements doc in our structure. |
 | `code-review` | Review a change and give a verdict the author can act on. |
@@ -26,68 +18,57 @@ and each has its own README. An agent lists exactly the plugins it needs.
 | `system-design` | Design the structure so a team can build in parallel without duplicated logic. |
 | `first-principles` | Reason from the goal and constraints instead of the nearest pattern. Opt-in: recent models reason well on their own, and forcing a recipe can cost more without helping. |
 
-There is no web plugin: the Claude Agent SDK and Claude Code have WebFetch and WebSearch built
-in, and a department agent opts into them with `web: true` in its `soul.md`. Add an MCP server
-here only for something the SDKs don't already do.
-
-```
-commons.yaml                      name and owner
-.claude-plugin/marketplace.json   generated catalog
-plugins/<plugin>/
-  README.md                       what it does and when to use it
-  plugin.json                     Agent Plugins manifest (edit this)
-  skills/<skill>/SKILL.md         skills (edit these)
-  mcp.json                        MCP servers (edit this)
-  .claude-plugin/plugin.json      generated for Claude Code
-  .mcp.json                       generated for Claude Code
-```
-
 ## Using it
 
-**Claude Code:**
+**A virtual department:** link the skill's folder in the agent's file. `stable` follows releases.
+
+```yaml
+skills:
+  - https://github.com/matiascshaha/agent-commons/tree/stable/plugins/testing/skills/testing
+```
+
+`vd` saves the exact commit in the department's `vd.lock`, so a new release here changes nothing
+there until someone runs `vd build --upgrade`.
+
+**Claude Code:** the repo can also be installed as plugins, which is Claude Code's way of adding
+skills from a repo.
 
 ```
 /plugin marketplace add matiascshaha/agent-commons
 /plugin install code-review@agent-commons
 ```
 
-**Codex:** add this repo as a plugin marketplace, then install the plugins you want (Codex
-reads the same catalog and the standard `plugin.json`).
+**Codex:** add this repo as a plugin marketplace, then install the plugins you want.
 
-**A virtual department:** in `project.yaml`:
+**Any other app:** copy the skill's folder at a tag or commit.
 
-```yaml
-commons:
-  url: github.com/matiascshaha/agent-commons
-  ref: stable          # follow releases; or an exact commit to pin
-  plugins: [code-review, testing]   # every agent gets these; an agent's soul.md adds more
+## The files around each skill
+
+Departments read only the skill's folder. The other files are for installing in Claude Code and Codex:
+
 ```
-
-`vd build` resolves that ref to one commit and bakes the plugins each agent uses into its
-image, so deployed agents never fetch the commons; a local `vd run` fetches it at each task
-start, read-only.
-
-**Any other app:** clone the repo at a tag or commit and point your agent SDK at a plugin
-folder (for example the Claude Agent SDK's `plugins` option).
+.claude-plugin/marketplace.json   the list of everything in this repo
+plugins/<name>/
+  README.md                       what it does and when to use it
+  skills/<name>/SKILL.md          the skill
+  plugin.json                     name and description, for Codex
+  .claude-plugin/plugin.json      the same, for Claude Code
+```
 
 ## Changing it
 
-1. Edit `plugin.json`, `skills/`, `mcp.json` or `README.md` in a plugin, or add a plugin
-   folder for a new job rather than growing an existing plugin.
-2. Run `vd commons build`, then `vd commons check`. The check fails if a generated file is
-   stale, a plugin or skill breaks the standard, an MCP server is not pinned to an exact
-   version, or something looks like a secret.
+1. Edit the skill's folder, or add a folder for a new job rather than growing an existing skill.
+2. If you add a skill or change its description, update it in `plugin.json`,
+   `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` too. Then run `claude plugin validate .` to check them.
 3. If you changed `code-standard`, run its tests: `uv run --no-project --with pytest pytest`.
-   To check that a plugin still helps agents, run its evals ([evals/README.md](evals/README.md)).
+   To check that a skill still helps agents, run its evals ([evals/README.md](evals/README.md)).
 4. Commit through a pull request.
 5. Release: move the `stable` tag to the new commit (`git tag -f stable && git push -f origin stable`).
    Rollback: move it back.
 
 Rules:
 
-- **Pin every MCP server** to an exact version (`pkg==1.2.3`, `pkg@1.2.3`, or an image digest).
-- **No secrets here, ever.** An MCP server that needs a credential gets it from the
-  environment of the agent that runs it.
-- **Plugin names are permanent.** Departments and installs refer to a plugin by name, so
-  renaming one breaks them. Add a new plugin instead.
+- **No secrets here, ever.**
+- **Skill names are permanent.** Departments and installs refer to a skill by its folder, so
+  renaming one breaks them. Add a new skill instead.
 - **Agents only read this repo.** Give them read-only access.
