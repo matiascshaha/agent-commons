@@ -20,12 +20,11 @@ One skill per job, kept small. Each is in `plugins/<name>/skills/<name>/`.
 
 ## Using it
 
-**A virtual department:** link one skill, or all of them, in the agent's file. `stable` follows releases.
+**A virtual department:** link the skill's folder in the agent's file. `stable` follows releases.
 
 ```yaml
 skills:
-  - https://github.com/matiascshaha/agent-commons/tree/stable/plugins/testing/skills/testing   # one
-  - https://github.com/matiascshaha/agent-commons/tree/stable/plugins                           # or all
+  - https://github.com/matiascshaha/agent-commons/tree/stable/plugins/testing/skills/testing
 ```
 
 `vd` saves the exact commit in the department's `vd.lock`, so a new release here changes nothing
