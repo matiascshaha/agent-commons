@@ -28,7 +28,7 @@ class Module:
 def python_files(package: Path) -> Iterator[Path]:
     for path in sorted(package.rglob("*.py")):
         folders = path.relative_to(package).parts[:-1]
-        if not any(f in SKIPPED_FOLDERS or f.startswith(".") for f in folders):
+        if path.is_file() and not any(f in SKIPPED_FOLDERS or f.startswith(".") for f in folders):
             yield path
 
 
@@ -36,11 +36,12 @@ def read(package: Path) -> tuple[list[Module], list[Problem]]:
     modules, problems = [], []
     for path in python_files(package):
         rel = path.relative_to(package)
-        text = path.read_text(encoding="utf-8")
         try:
+            text = path.read_text(encoding="utf-8")
             tree = ast.parse(text)
-        except SyntaxError as e:
-            problems.append(Problem("syntax", rel.as_posix(), e.lineno or 1, f"cannot be read: {e.msg}", "make it valid Python."))
+        except (SyntaxError, ValueError, RecursionError) as e:
+            line, reason = getattr(e, "lineno", None) or 1, getattr(e, "msg", None) or str(e)
+            problems.append(Problem("syntax", rel.as_posix(), line, f"cannot be read: {reason}", "make it valid Python."))
             continue
         module = Module(rel.as_posix(), rel.with_suffix("").parts, len(text.splitlines()), tree)
         module.imports = list(local_imports(package, module))

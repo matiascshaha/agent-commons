@@ -86,5 +86,6 @@ they are firmer than the rest.
 - A layout to follow, as a small real project: [examples/](examples/)
 - Command-line tools and setup scripts: [cli.md](cli.md)
 - The automatic checks: `python <this folder>/checks/check.py [--layout api] <package folder>`.
-  Run them on the package you changed. They block on vague names, on features reaching into
+  Run them on the package you changed, or with `--since origin/main <repo>` to see only what your
+  change adds. They block on vague names, on features reaching into
   each other and on loops, and they warn about size.
