@@ -11,6 +11,8 @@ LONG_FILE_LINES = 400  # where a warning starts; not a limit
 LONG_FUNCTION_LINES = 50
 VAGUE_NAMES = {"util", "utils", "helper", "helpers", "common", "misc"}
 
+Uses = dict[str, dict[str, tuple[str, int]]]  # user -> used -> the file and line of the first import
+
 
 def check_names(modules: list[Module]) -> Iterator[Problem]:
     seen = set()
@@ -35,23 +37,35 @@ def check_size(modules: list[Module]) -> Iterator[Problem]:
 
 
 def check_loops(modules: list[Module], package: Path) -> Iterator[Problem]:
-    uses: dict[str, dict[str, tuple[str, int]]] = {}
+    yield from find_loops(dependencies(modules, package))
+
+
+def dependencies(modules: list[Module], package: Path) -> Uses:
+    uses: Uses = {}
     for module in modules:
         user = module.parts[0]
         for found in module.imports:
             used = found.target[0] if found.target else user
             if used != user and exists(package, used):
                 uses.setdefault(user, {}).setdefault(used, (module.path, found.line))
+    return uses
+
+
+def find_loops(uses: Uses) -> Iterator[Problem]:
     reported = set()
     for start in sorted(uses):
         loop = shortest_loop(uses, start)
         if loop and frozenset(loop) not in reported:
             reported.add(frozenset(loop))
-            path, line = uses[start][loop[1] if len(loop) > 1 else start]
-            yield Problem("loops", path, line, f"{' -> '.join([*loop, start])} depend on each other.", "make one of them stop needing the other. If neither can, the split is wrong: ask whoever owns the architecture.")
+            yield loop_problem(uses, loop)
 
 
-def shortest_loop(uses: dict[str, dict[str, tuple[str, int]]], start: str) -> list[str] | None:
+def loop_problem(uses: Uses, loop: list[str]) -> Problem:
+    path, line = uses[loop[0]][loop[1]]
+    return Problem("loops", path, line, f"{' -> '.join([*loop, loop[0]])} depend on each other.", "make one of them stop needing the other. If neither can, the split is wrong: ask whoever owns the architecture.")
+
+
+def shortest_loop(uses: Uses, start: str) -> list[str] | None:
     paths = [[start]]
     visited = {start}
     while paths:

@@ -27,7 +27,12 @@ From `skills/code-standard/`:
 python checks/check.py path/to/package                # any Python package
 python checks/check.py --layout api path/to/api       # also the API layout
 python checks/check.py --allow names:old/utils.py path/to/package
+python checks/check.py --since origin/main path/to/repo   # only what is new since main
 ```
+
+**In a repo that already has problems, use `--since`.** It checks every Python file in the repo, and fails only for
+problems the repo did not have at that commit. Old ones are listed and never fail, so a change is not held up by a
+mess it did not make. It does not check the API layout.
 
 It prints each problem with its fix and exits 1 if there are any, 2 on bad usage. Vague names, features
 reaching into each other and loops are problems. Size is only a warning (a file over 400 lines,

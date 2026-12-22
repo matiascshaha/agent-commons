@@ -144,3 +144,102 @@ def test_the_example_api_follows_the_standard():
 def test_the_checks_follow_the_standard():
     result = subprocess.run([sys.executable, CHECKS / "check.py", CHECKS], capture_output=True, text=True)
     assert (result.returncode, result.stdout) == (0, "0 problem(s)\n")
+
+
+@pytest.fixture
+def change(tmp_path):
+    """Commits the first files in a repo, writes the second ones over them, and checks only what is new."""
+    repo = tmp_path / "shop"
+
+    def write(files: dict[str, str]) -> None:
+        for name, text in files.items():
+            path = repo / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text)
+
+    def git(*args: str) -> None:
+        subprocess.run(["git", "-c", "user.name=x", "-c", "user.email=x@x.invalid", *args], cwd=repo, check=True, capture_output=True)
+
+    def change(before: dict[str, str], after: dict[str, str], commit: str = "HEAD"):
+        write({"readme.txt": "shop", **before})
+        git("init", "-q")
+        git("add", "-A")
+        git("commit", "-qm", "before")
+        write(after)
+        result = subprocess.run([sys.executable, CHECKS / "check.py", "--since", commit, repo], capture_output=True, text=True)
+        status = subprocess.run(["git", "status", "--porcelain", "-uall"], cwd=repo, capture_output=True, text=True).stdout
+        assert sorted(line[3:] for line in status.splitlines()) == sorted(after), "it leaves the repo as it was"
+        return result.returncode, result.stdout + result.stderr
+
+    return change
+
+
+MESSY = {
+    "shop/__init__.py": "",
+    "shop/utils.py": "from shop.orders import storage\n",
+    "shop/orders/logic.py": "from shop.utils import clean\n",
+}
+
+
+def test_old_problems_are_listed_and_do_not_fail(change):
+    code, output = change(MESSY, {"shop/orders/refunds.py": "from shop import utils\n", "shop/utils.py": "\n\n" + MESSY["shop/utils.py"]})
+    assert code == 0
+    assert "old: shop/utils.py:1: [names]" in output
+    assert "orders -> utils -> orders" in output
+    assert output.endswith("0 new problem(s), 2 old\n")
+
+
+@pytest.mark.parametrize(
+    ("files", "expected"),
+    [
+        ({"shop/helpers.py": ""}, "shop/helpers.py:1: [names]"),
+        ({"scripts/common.py": ""}, "scripts/common.py:1: [names]"),
+        ({"shop/people/a.py": "from shop.orders import logic\n", "shop/orders/b.py": "from shop.people import a\n"}, "orders -> people -> orders"),
+    ],
+)
+def test_a_new_problem_fails_next_to_old_ones(change, files, expected):
+    code, output = change(MESSY, files)
+    assert code == 1
+    assert expected in output
+    assert output.endswith("1 new problem(s), 2 old\n")
+
+
+def test_a_new_loop_between_two_old_ones_is_found(change):
+    old = {"a/x.py": "import c.x\n", "c/x.py": "import a.x\n", "b/x.py": "import d.x\n", "d/x.py": "import b.x\n"}
+    code, output = change(old, {"a/y.py": "import b.x\n", "b/y.py": "import a.x\n"})
+    assert code == 1
+    assert "[loops] a -> b -> a" in output
+    assert output.endswith("1 new problem(s), 2 old\n")
+
+
+def test_breaking_one_old_loop_does_not_blame_the_change_for_another(change):
+    old = {"a/x.py": "import b.x\n", "b/x.py": "import a.x\nimport c.x\n", "c/x.py": "import a.x\n"}
+    code, output = change(old, {"b/x.py": "import c.x\n"})
+    assert code == 0
+    assert output.endswith("0 new problem(s), 1 old\n")
+
+
+def test_a_long_file_that_grows_is_not_a_new_warning(change):
+    assert change({"a.py": "x = 1\n" * 450}, {"a.py": "x = 1\n" * 460}) == (0, "0 new problem(s), 0 old\n")
+
+
+def test_code_this_python_cannot_read_is_only_a_warning_in_a_repo(change):
+    code, output = change({}, {"a.py": "def (:\n", "b.py": "\0"})
+    assert code == 0
+    assert "warning: a.py:1: [syntax]" in output and "warning: b.py:1: [syntax]" in output
+
+
+def test_a_repo_without_python_has_nothing_to_find(change):
+    assert change({}, {"index.js": ""}) == (0, "no Python files to check\n")
+
+
+def test_a_commit_that_does_not_exist_is_an_error(change):
+    code, output = change({}, {"a.py": ""}, commit="nowhere")
+    assert code == 2
+    assert "cannot compare" in output
+
+
+def test_a_link_to_nothing_is_skipped(change, tmp_path):
+    (tmp_path / "shop").mkdir()
+    (tmp_path / "shop" / "gone.py").symlink_to("nowhere.py")
+    assert change({"a.py": ""}, {"a.py": "x = 1\n"}) == (0, "0 new problem(s), 0 old\n")
