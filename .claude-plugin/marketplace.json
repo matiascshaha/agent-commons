@@ -43,6 +43,11 @@
       "description": "Find why something failed (a failing test, something that used to work, or a bug that reached the main branch): establish what should happen, what happened, and the mechanism connecting them, and conclude no more strongly than the evidence allows."
     },
     {
+      "name": "slack",
+      "source": "./plugins/slack",
+      "description": "Use Slack as your own app: read the channels it is in, post there and message people, with a skill on when to."
+    },
+    {
       "name": "system-design",
       "source": "./plugins/system-design",
       "description": "Design the structure of a feature or system so a team can build it in parallel without duplicated logic."
