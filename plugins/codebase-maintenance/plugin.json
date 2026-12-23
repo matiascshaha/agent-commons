@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "codebase-maintenance",
+  "version": "0.1.0",
+  "description": "Do one recurring maintenance job on a whole repo's main branch: remove dead code, merge duplicated code, or report where the written rules and the code disagree. At most one small pull request per run.",
+  "author": {
+    "name": "matiascshaha",
+    "url": "https://github.com/matiascshaha"
+  },
+  "repository": "https://github.com/matiascshaha/agent-commons"
+}
