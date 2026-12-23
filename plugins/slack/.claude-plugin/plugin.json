@@ -1,0 +1,10 @@
+{
+  "name": "slack",
+  "version": "0.1.0",
+  "description": "Use Slack as your own app: read the channels it is in, post there and message people, with a skill on when to.",
+  "author": {
+    "name": "matiascshaha",
+    "url": "https://github.com/matiascshaha"
+  },
+  "repository": "https://github.com/matiascshaha/agent-commons"
+}

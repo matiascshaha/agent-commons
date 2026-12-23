@@ -16,6 +16,7 @@ One skill per job, kept small. Each is in `plugins/<name>/skills/<name>/`.
 | `testing` | Write and run tests, and report failures precisely. |
 | `root-cause-analysis` | Find why something failed: what should happen, what happened, and the mechanism between them, concluding no more strongly than the evidence allows. |
 | `incident-report` | Report an incident, see it diagnosed and fixed, and find which layer should have caught it. |
+| `slack` | Use Slack as the agent's own app: read the channels it is in, post there and message people. Also holds an MCP server. |
 | `system-design` | Design the structure so a team can build in parallel without duplicated logic. |
 | `first-principles` | Reason from the goal and constraints instead of the nearest pattern. Opt-in: recent models reason well on their own, and forcing a recipe can cost more without helping. |
 
@@ -54,6 +55,7 @@ plugins/<name>/
   skills/<name>/SKILL.md          the skill
   plugin.json                     name and description, for Codex
   .claude-plugin/plugin.json      the same, for Claude Code
+  .mcp.json and server/           only in `slack`: the MCP server its skill uses, and how Claude Code starts it
 ```
 
 ## Changing it
@@ -61,7 +63,9 @@ plugins/<name>/
 1. Edit the skill's folder, or add a folder for a new job rather than growing an existing skill.
 2. If you add a skill or change its description, update it in `plugin.json`,
    `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` too. Then run `claude plugin validate .` to check them.
-3. If you changed `code-standard`, run its tests: `uv run --no-project --with pytest pytest`.
+3. If you changed `code-standard`, run its tests: `uv run --no-project --with pytest pytest tests/test_code_standard.py`.
+   If you changed the `slack` server, run its tests:
+   `uv run --no-project --with pytest --with ./plugins/slack/server pytest tests/test_slack_plugin.py`.
    To check that a skill still helps agents, run its evals ([evals/README.md](evals/README.md)).
 4. Commit through a pull request.
 5. Release: move the `stable` tag to the new commit (`git tag -f stable && git push -f origin stable`).
