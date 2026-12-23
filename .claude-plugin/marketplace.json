@@ -43,6 +43,11 @@
       "description": "Design the structure of a feature or system so a team can build it in parallel without duplicated logic."
     },
     {
+      "name": "test-plan",
+      "source": "./plugins/test-plan",
+      "description": "List the cases that must be tested before the code is written: what happens, and what should come of it."
+    },
+    {
       "name": "testing",
       "source": "./plugins/testing",
       "description": "Write and run tests that show whether a change works, and report failures precisely."
