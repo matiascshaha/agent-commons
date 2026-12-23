@@ -21,7 +21,7 @@ Read plugins/codebase-maintenance/skills/codebase-maintenance/SKILL.md in agent-
 dead-code job on <owner>/<repo>.
 ```
 
-Give the task both repos. Every night is a fair start: a run stops early when main has not changed
+Give the task both repos, so it can also read the `code-standard` skill. Every night is a fair start: a run stops early when main has not changed
 or its last pull request is still open. Start with one job, and add the next once most of its pull
 requests get merged.
 
