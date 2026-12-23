@@ -1,0 +1,58 @@
+name: Codebase maintenance
+
+# Called by a short workflow in each repo, which sets the schedule. How to add one:
+# plugins/codebase-maintenance/README.md
+on:
+  workflow_call:
+    inputs:
+      job:
+        description: "One job of the codebase-maintenance skill: dead-code, duplicates or written-rules"
+        type: string
+        required: true
+      setup:
+        description: Shell command that installs what the repo's own checks need
+        type: string
+        default: ""
+    secrets:
+      CLAUDE_CODE_OAUTH_TOKEN:
+        description: From `claude setup-token`. Runs use that person's Claude plan.
+        required: true
+
+permissions:
+  contents: read
+  id-token: write # the action trades it for a short-lived token of the Claude GitHub app
+
+jobs:
+  maintain:
+    name: ${{ inputs.job }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    concurrency:
+      group: codebase-maintenance-${{ inputs.job }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Get the skills
+        run: git clone --quiet --depth 1 --branch stable https://github.com/matiascshaha/agent-commons "$RUNNER_TEMP/agent-commons"
+      - name: Set up the repo's tools
+        if: inputs.setup != ''
+        env:
+          SETUP: ${{ inputs.setup }}
+        run: bash -euo pipefail -c "$SETUP"
+      - uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: |
+            Read ${{ runner.temp }}/agent-commons/plugins/codebase-maintenance/skills/codebase-maintenance/SKILL.md
+            and do its ${{ inputs.job }} job on this repo, ${{ github.repository }}.
+            The code-standard skill is in ${{ runner.temp }}/agent-commons/plugins/code-standard/skills/code-standard.
+
+            Nobody is watching, so don't ask questions. If you have a pull request to hand over, commit on
+            a new branch named claude/maintenance-${{ inputs.job }}-${{ github.run_id }}, push it with
+            `git push origin claude/maintenance-${{ inputs.job }}-${{ github.run_id }}`, and open it with
+            `gh pr create`. Use `gh` for the record issue too.
+          claude_args: |
+            --add-dir ${{ runner.temp }}/agent-commons
+            --allowedTools "Read,Edit,Write,Glob,Grep,Bash(git add:*),Bash(git commit:*),Bash(git switch:*),Bash(git push origin claude/maintenance-${{ inputs.job }}-${{ github.run_id }}),Bash(gh pr create:*),Bash(gh pr list:*),Bash(gh pr view:*),Bash(gh issue:*)"
+            --disallowedTools "Bash(gh pr merge:*)"

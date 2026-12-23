@@ -9,21 +9,44 @@ Do one recurring maintenance job on a whole repo's main branch: remove dead code
 ## When to install it
 
 An agent that a schedule starts. It works on any GitHub repo: it follows that repo's own rules and
-checks, and keeps its record in one issue there, so the repo needs no setup.
+checks, and keeps its record in one issue there.
 
 ## Putting it on a schedule
 
-The skill does one run; something else has to start it. One way is a Claude Code
-[scheduled task](https://code.claude.com/docs/en/routines) for the repo, one per job, with this prompt:
+The skill does one run. A GitHub workflow starts it: the logic is in this repo's
+[codebase-maintenance.yml](../../.github/workflows/codebase-maintenance.yml), and each repo has a
+short file that says when to run and which job.
 
-```
-Read plugins/codebase-maintenance/skills/codebase-maintenance/SKILL.md in agent-commons and do its
-dead-code job on <owner>/<repo>.
+1. Install the [Claude GitHub app](https://github.com/apps/claude) on the repo.
+2. Run `claude setup-token`, and save the token as the repo's Actions secret
+   `CLAUDE_CODE_OAUTH_TOKEN`. Runs use that person's Claude plan.
+3. Add `.github/workflows/maintenance.yml` to the repo:
+
+```yaml
+name: Maintenance
+on:
+  schedule:
+    - cron: "17 7 * * *" # every night, in UTC
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  dead-code:
+    uses: matiascshaha/agent-commons/.github/workflows/codebase-maintenance.yml@stable
+    with:
+      job: dead-code
+      setup: pipx install uv # what the repo's own checks need; leave it out if nothing
+    secrets:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
 ```
 
-Give the task both repos, so it can also read the `code-standard` skill. Every night is a fair start: a run stops early when main has not changed
-or its last pull request is still open. Start with one job, and add the next once most of its pull
-requests get merged.
+4. Protect the main branch, so a change can only get in through a pull request.
+5. Start it by hand once, from the repo's Actions tab.
+
+A run stops early when main has not changed or its last pull request is still open. Start with one
+job, and add the next once most of its pull requests get merged. `@stable` follows this repo's
+releases, so an improvement here reaches every repo without editing its file.
 
 ## Where it comes from
 
