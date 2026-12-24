@@ -22,7 +22,9 @@ Do one job per run. The caller names it. If they don't, take the one that ran lo
 ## The record
 
 Each run starts with no memory, so what must survive is in one GitHub issue per repo, titled
-**Codebase maintenance**. Create it on the first run. Its body holds:
+**Codebase maintenance**. Create it on the first run,
+also when you found nothing. You keep it yourself: don't leave it to whoever gave you the job, because
+the next run looks only there. Its body holds:
 
 - **Last run:** for each job, the date and the main commit it looked at.
 - **Waiting:** things that need more evidence, what evidence, and since when.
