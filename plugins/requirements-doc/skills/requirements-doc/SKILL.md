@@ -32,33 +32,34 @@ For example, for a shopping list app:
 If one fails, rewrite it or take it out.
 
 **Then check them together:** if the software did all of this and nothing else, would the
-person reach every goal? If not, add what is missing as Proposed.
+person reach every goal? If not, add what is missing.
+
+## Who decided it
+
+Work from what you have: the request, notes, earlier decisions and the software as it is. Where
+that leaves a gap, make the most sensible assumption, go on, and show that you made it:
+
+- **Decided:** a person said it.
+- **Proposed:** you assumed it. Section 8 says what you assumed and what it depends on.
+- **Open:** you cannot make a sensible assumption. Section 8 has the question.
+- A goal has no status, so mark one that you worked out yourself **[assumed]**. A request that
+  only names a product has not said its goal: work out what the person wants it for.
+
+Never mark your own assumption as Decided. It becomes Decided when a person says so. What is
+Decided changes only when a person's request changes it. If a Decided requirement fails a check,
+leave it and put better wording in section 8.
 
 ## Where design choices go
 
 In the project's design decisions: `design-decisions.md` next to this document, unless the
-project keeps them somewhere else. A design choice the person made themselves goes there too,
-marked as theirs, and still has to be followed.
+project keeps them somewhere else. A design choice a person made goes there too, marked as
+theirs, and still has to be followed.
 
 ## How to work
 
-1. **Start with the goals.** Ask the person what they want to achieve, who it is for, why
-   now, and what is already decided. Someone who names a product has not told you the goal
-   yet. Read any notes, chats or docs they point to. Ask only what you cannot find; group
-   questions, and offer a recommended answer for each.
-2. **Lay out the structure** (the headings in [the template](references/template.md)), then
-   fill each section. If the person is watching, say which section you are on.
-3. **Write the requirements each goal needs,** and run the checks above on every one.
-4. **Mark status honestly.** Decided = the person confirmed it. Proposed = your wording,
-   not yet confirmed. Open = the person still has to choose what they want.
-5. **List every open point in section 8**, under the requirement it belongs to. Do not
-   leave open questions scattered in the text.
-6. **Resolve, don't accumulate.** Before finishing, walk the person through section 8 and
-   the Proposed requirements, with a recommendation for each. When they decide, update the
-   requirement, set it to Decided and remove the open point.
-7. **Never remove an open point or change Decided wording on your own.** If something
-   looks already decided elsewhere, or a Decided requirement fails a check, ask the person
-   first and offer the new wording.
+1. **Start with the goals.** Find what the person wants to achieve, for whom and why now.
+2. **Write the requirements each goal needs,** and run the checks above on every one.
+3. **Fill in the rest** of [the template](references/template.md).
 
 ## Rules for the content
 
@@ -68,9 +69,8 @@ marked as theirs, and still has to be followed.
 - **One requirement, one idea.** Split a requirement that needs "and also".
 - **Group requirements under goals.** Section 3 lists the goals and which requirements
   sit under each; section 5 has one table per goal.
-- **Tag wording that is not confirmed,** goals too: **[placeholder]** for your proposed wording,
-  **[restated]** for text taken from earlier decisions that the person should confirm.
-  Remove a tag once the person confirms.
+- **Every open point is in section 8,** under the requirement it belongs to, not scattered in
+  the text.
 - **Record rejected requirements** in section 6 with the reason, so they are not proposed
   again. Rejected designs go with the design decisions.
 - **Risks name a consequence and a mitigation** in two sentences or so: a bold one-line
@@ -88,8 +88,9 @@ dropping a section.
 
 - Every requirement passes the three checks, and together they reach every goal.
 - Every requirement has an ID, a goal, acceptance criteria and a status.
-- Every Proposed or Open requirement has its question in section 8.
+- Everything you assumed is marked as assumed, and every Proposed or Open requirement is in
+  section 8.
 - Section 3's goal table lists every requirement exactly once.
 - Non-goals and rejected alternatives do not contradict any requirement.
-- Tell the person how many requirements are Decided, Proposed and Open, and offer to go
-  through the open ones.
+- Your report says how many requirements are Decided, Proposed and Open, and names the
+  assumptions that matter most.

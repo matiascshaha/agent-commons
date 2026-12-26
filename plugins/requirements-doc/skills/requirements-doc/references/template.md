@@ -6,8 +6,7 @@
 
 One paragraph: what this is, for whom, and what it lets them achieve.
 
-Tags: **[placeholder]** = proposed wording to replace; **[restated]** = taken from earlier
-decisions, to confirm.
+**[assumed]** = worked out by the author, not said by a person.
 
 ## 2. Motivation and user story
 
@@ -25,7 +24,7 @@ under exactly one goal.
 | ID | Goal | Requirements under it |
 | --- | --- | --- |
 | G1 | <What the person wants to achieve> | R1–R4 |
-| G2 | <Another thing they want to achieve> | R5, R7 |
+| G2 | <Another thing they want to achieve> **[assumed]** | R5, R7 |
 
 ## 4. Non-goals
 
@@ -36,8 +35,8 @@ What this deliberately does not do, each with the requirement that settles it.
 ## 5. Requirements
 
 What the software must do, measurably and without design choices. Open points for each
-requirement are in section 8. **Status:** Decided = the person confirmed it; Proposed = not yet
-confirmed; Open = the person still has to choose what they want.
+requirement are in section 8. **Status:** Decided = a person said it; Proposed = the author
+assumed it; Open = a question only a person can answer.
 
 ### G1 <Goal name>
 
@@ -69,9 +68,10 @@ Requirements that were considered and not taken. Design choices are in
 
 ### Per requirement
 
-| ID | Open point |
+| ID | What was assumed, or the question |
 | --- | --- |
-| R2 | <The question that has to be answered to mark it Decided> |
+| R2 | <What you assumed, why, and what would change it> |
+| R5 | <The question only a person can answer> |
 
 ### Cross-cutting
 
