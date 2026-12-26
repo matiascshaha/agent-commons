@@ -1,0 +1,10 @@
+{
+  "name": "eval-it",
+  "version": "0.1.0",
+  "description": "Fix an agent, prompt or skill that is not working as expected: build an eval that shows the problem, then improve against it. For sessions with a person, not for agents that run on their own.",
+  "author": {
+    "name": "matiascshaha",
+    "url": "https://github.com/matiascshaha"
+  },
+  "repository": "https://github.com/matiascshaha/agent-commons"
+}
