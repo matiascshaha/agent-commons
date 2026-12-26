@@ -6,7 +6,8 @@
 
 One paragraph: what this is, for whom, and what it lets them achieve.
 
-**[assumed]** = worked out by the author, not said by a person.
+**[assumed]** = worked out by the author, not said by a person. In a Decided requirement it marks the
+part that a person did not say.
 
 ## 2. Motivation and user story
 

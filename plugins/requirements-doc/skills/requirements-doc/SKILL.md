@@ -46,8 +46,11 @@ that leaves a gap, make the most sensible assumption, go on, and show that you m
   only names a product has not said its goal: work out what the person wants it for.
 
 Never mark your own assumption as Decided. It becomes Decided when a person says so. What is
-Decided changes only when a person's request changes it. If a Decided requirement fails a check,
-leave it and put better wording in section 8.
+Decided changes only when a person's request changes it.
+
+If what a person said cannot be measured, such as "fast" or "real time", keep it as Decided and
+add the measure yourself in the acceptance criteria, marked **[assumed]** and explained in
+section 8. So every requirement can be tested, and it stays clear which part is theirs.
 
 ## Where design choices go
 
