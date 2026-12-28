@@ -23,6 +23,11 @@
       "description": "Do one recurring maintenance job on a whole repo's main branch: remove dead code, merge duplicated code, or report where the written rules and the code disagree. At most one small pull request per run."
     },
     {
+      "name": "eval-it",
+      "source": "./plugins/eval-it",
+      "description": "Fix an agent, prompt or skill that is not working as expected: build an eval that shows the problem, then improve against it. For sessions with a person, not for agents that run on their own."
+    },
+    {
       "name": "first-principles",
       "source": "./plugins/first-principles",
       "description": "Reason from the goal and constraints instead of the nearest familiar pattern. Opt-in: recent models reason well on their own, so load it only when you want the recipe."
