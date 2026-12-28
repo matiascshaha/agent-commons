@@ -4,10 +4,10 @@
 
 ## 1. Summary
 
-One paragraph: what this is, for whom, and the shape of the solution in one sentence.
+One paragraph: what this is, for whom, and what it lets them achieve.
 
-Tags: **[placeholder]** = proposed wording to replace; **[restated]** = taken from earlier
-decisions, to confirm.
+**[assumed]** = worked out by the author, not said by a person. In a Decided requirement it marks the
+part that a person did not say.
 
 ## 2. Motivation and user story
 
@@ -19,12 +19,13 @@ and where they step in.
 
 ## 3. Goals
 
-Each requirement in section 5 sits under exactly one goal.
+What the person wants to achieve, not the product itself. Each requirement in section 5 sits
+under exactly one goal.
 
 | ID | Goal | Requirements under it |
 | --- | --- | --- |
-| G1 | <Outcome the user gets> | R1–R4 |
-| G2 | <Outcome> | R5, R7 |
+| G1 | <What the person wants to achieve> | R1–R4 |
+| G2 | <Another thing they want to achieve> **[assumed]** | R5, R7 |
 
 ## 4. Non-goals
 
@@ -34,15 +35,15 @@ What this deliberately does not do, each with the requirement that settles it.
 
 ## 5. Requirements
 
-Open points for each requirement are in section 8. **Status:** Decided = confirmed;
-Proposed = acceptance criteria are still an early proposal; Open = direction set,
-mechanism not chosen.
+What the software must do, measurably and without design choices. Open points for each
+requirement are in section 8. **Status:** Decided = a person said it; Proposed = the author
+assumed it; Open = a question only a person can answer.
 
 ### G1 <Goal name>
 
 | ID | Requirement | Acceptance criteria | Status |
 | --- | --- | --- | --- |
-| R1 | <Short name of the outcome> | <What must be true, checkably: numbers, commands, observable behavior> | Decided |
+| R1 | <What it must do, in a few words> | <How anyone can tell it does: numbers and what a user sees, not how it is built> | Decided |
 | R2 | <Short name> | <Criteria> | Proposed |
 
 ### G2 <Goal name>
@@ -53,9 +54,12 @@ mechanism not chosen.
 
 ## 6. Alternatives considered
 
+Requirements that were considered and not taken. Design choices are in
+[design decisions](design-decisions.md).
+
 | Alternative | Decision | Why |
 | --- | --- | --- |
-| <Option that was considered> | Rejected / Replaced / Merged / Left out | <Reason, with the requirement that replaced it> |
+| <Requirement that was considered> | Rejected / Replaced / Merged / Left out | <Reason, with the requirement that replaced it> |
 
 ## 7. Risks and mitigations
 
@@ -65,9 +69,10 @@ mechanism not chosen.
 
 ### Per requirement
 
-| ID | Open point |
+| ID | What was assumed, or the question |
 | --- | --- |
-| R2 | <The question that has to be answered to mark it Decided> |
+| R2 | <What you assumed, why, and what would change it> |
+| R5 | <The question only a person can answer> |
 
 ### Cross-cutting
 

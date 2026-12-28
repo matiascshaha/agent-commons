@@ -5,32 +5,64 @@ description: Write or update a requirements document for a product, system or fe
 
 # Requirements doc
 
-Write requirements the way the reader will use them: to decide what to build, to check
-that it was built, and to see what is still undecided. Every requirement gets an ID, a
-testable acceptance criterion and a status, and every open point is listed in one place
-so nothing stays undecided by accident.
+A requirements doc says what to build and why, so that people can decide on it, build it and
+check it. It does not say how.
+
+## Goal, requirement, design
+
+- **Goal:** what the person wants to achieve. Not the product itself.
+- **Requirement:** what the software must do to get them there.
+- **Design:** how it does it. Keep it out of this document.
+
+For example, for a shopping list app:
+
+| | Right | Wrong |
+| --- | --- | --- |
+| Goal | We never come home without something we needed. | A shopping list app. (That is the product.) |
+| Requirement | An item one person adds shows on the other's phone within 5 seconds. | The list syncs well. (Nobody can measure that.) |
+| Design, not for this doc | Phones sync over a WebSocket. | |
+
+## Check every requirement
+
+1. **Can you measure it?** Someone else can test it and say pass or fail.
+2. **Is it free of design choices?** Two different designs could both meet it. Check the
+   acceptance criteria too: they say what a user would see, not how it is built or tested.
+3. **Which goal does it serve?** Name one. The product is not a goal.
+
+If one fails, rewrite it or take it out.
+
+**Then check them together:** if the software did all of this and nothing else, would the
+person reach every goal? If not, add what is missing.
+
+## Who decided it
+
+Work from what you have: the request, notes, earlier decisions and the software as it is. Where
+that leaves a gap, make the most sensible assumption, go on, and show that you made it:
+
+- **Decided:** a person said it.
+- **Proposed:** you assumed it. Section 8 says what you assumed and what it depends on.
+- **Open:** you cannot make a sensible assumption. Section 8 has the question.
+- A goal has no status, so mark one that you worked out yourself **[assumed]**. A request that
+  only names a product has not said its goal: work out what the person wants it for.
+
+Never mark your own assumption as Decided. It becomes Decided when a person says so. What is
+Decided changes only when a person's request changes it.
+
+If what a person said cannot be measured, such as "fast" or "real time", keep it as Decided and
+add the measure yourself in the acceptance criteria, marked **[assumed]** and explained in
+section 8. So every requirement can be tested, and it stays clear which part is theirs.
+
+## Where design choices go
+
+In the project's design decisions: `design-decisions.md` next to this document, unless the
+project keeps them somewhere else. A design choice a person made goes there too, marked as
+theirs, and still has to be followed.
 
 ## How to work
 
-1. **Gather before writing.** Ask the person what they want built, who it is for, why
-   now, and what is already decided. Read any notes, chats or docs they point to. Ask
-   only what you cannot find; group questions, and offer a recommended answer for each.
-2. **Lay out the structure first** (the headings in [the template](references/template.md)),
-   then fill each section. If the person is watching, say which section you are on.
-3. **Write each requirement as an outcome, not a design.** "A crashed manager's work is
-   picked up by another copy within a minute" is a requirement; "use a 30-second lease"
-   is a design choice, which belongs in the acceptance criteria or in a design doc.
-4. **Make acceptance criteria checkable.** Someone else should be able to say pass or
-   fail. Prefer numbers, named commands and observable behavior over adjectives.
-5. **Mark status honestly.** Decided = the person confirmed it. Proposed = your wording,
-   not yet confirmed. Open = the direction is set but the mechanism is not chosen.
-6. **List every open point in section 8**, under the requirement it belongs to. Do not
-   leave open questions scattered in the text.
-7. **Resolve, don't accumulate.** Before finishing, walk the person through section 8 and
-   the Proposed requirements, with a recommendation for each. When they decide, update the
-   requirement, set it to Decided and remove the open point.
-8. **Never remove an open point or change Decided wording on your own.** If something
-   looks already decided elsewhere, ask the person to confirm first.
+1. **Start with the goals.** Find what the person wants to achieve, for whom and why now.
+2. **Write the requirements each goal needs,** and run the checks above on every one.
+3. **Fill in the rest** of [the template](references/template.md).
 
 ## Rules for the content
 
@@ -40,11 +72,10 @@ so nothing stays undecided by accident.
 - **One requirement, one idea.** Split a requirement that needs "and also".
 - **Group requirements under goals.** Section 3 lists the goals and which requirements
   sit under each; section 5 has one table per goal.
-- **Tag wording that is not confirmed:** **[placeholder]** for your proposed wording,
-  **[restated]** for text taken from earlier decisions that the person should confirm.
-  Remove a tag once the person confirms.
-- **Record rejected options** in section 6 with the reason, so they are not proposed
-  again.
+- **Every open point is in section 8,** under the requirement it belongs to, not scattered in
+  the text.
+- **Record rejected requirements** in section 6 with the reason, so they are not proposed
+  again. Rejected designs go with the design decisions.
 - **Risks name a consequence and a mitigation** in two sentences or so: a bold one-line
   risk, then what limits it.
 - **Plain words.** Short sentences, no jargon the reader would not use, no marketing.
@@ -58,9 +89,11 @@ dropping a section.
 
 ## Before you hand it over
 
+- Every requirement passes the three checks, and together they reach every goal.
 - Every requirement has an ID, a goal, acceptance criteria and a status.
-- Every Proposed or Open requirement has its question in section 8.
+- Everything you assumed is marked as assumed, and every Proposed or Open requirement is in
+  section 8.
 - Section 3's goal table lists every requirement exactly once.
 - Non-goals and rejected alternatives do not contradict any requirement.
-- Tell the person how many requirements are Decided, Proposed and Open, and offer to go
-  through the open ones.
+- Your report says how many requirements are Decided, Proposed and Open, and names the
+  assumptions that matter most.
