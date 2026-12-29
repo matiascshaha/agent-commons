@@ -18,6 +18,16 @@
       "description": "One definition of good code for every project: a short guide, a rubric for reviewers, checks a machine can run, and an example layout."
     },
     {
+      "name": "codebase-maintenance",
+      "source": "./plugins/codebase-maintenance",
+      "description": "Do one recurring maintenance job on a whole repo's main branch: remove dead code, merge duplicated code, or report where the written rules and the code disagree. At most one small pull request per run."
+    },
+    {
+      "name": "eval-it",
+      "source": "./plugins/eval-it",
+      "description": "Fix an agent, prompt or skill that is not working as expected: build an eval that shows the problem, then improve against it. For sessions with a person, not for agents that run on their own."
+    },
+    {
       "name": "first-principles",
       "source": "./plugins/first-principles",
       "description": "Reason from the goal and constraints instead of the nearest familiar pattern. Opt-in: recent models reason well on their own, so load it only when you want the recipe."
@@ -36,6 +46,11 @@
       "name": "root-cause-analysis",
       "source": "./plugins/root-cause-analysis",
       "description": "Find why something failed (a failing test, something that used to work, or a bug that reached the main branch): establish what should happen, what happened, and the mechanism connecting them, and conclude no more strongly than the evidence allows."
+    },
+    {
+      "name": "slack",
+      "source": "./plugins/slack",
+      "description": "Use Slack as your own app: read the channels it is in, post there and message people, with a skill on when to."
     },
     {
       "name": "system-design",

@@ -1,6 +1,6 @@
 {
   "name": "requirements-doc",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Write or update a requirements doc in our structure: goals, numbered requirements, acceptance criteria, statuses, alternatives, risks and open questions.",
   "author": {
     "name": "matiascshaha",
