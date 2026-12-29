@@ -12,8 +12,8 @@ It says what to test, not how. The builder knows the code, so they choose the te
 
 ## Finding the cases
 
-Start from what was asked and from the project's requirements, not from the code. For each thing the
-change should do, ask:
+Start from what was asked and from the project's requirements, not from the code. A requirement's
+acceptance criteria are its first cases. For each thing the change should do, ask yourself:
 
 - **Does it work?** The ordinary use, once.
 - **Where does the answer change?** Each limit, on both sides: day 30 and day 31.
@@ -34,8 +34,10 @@ One line: what happens, then what should come of it.
 - Too close to the code: `refund_order() raises RefundRefused`, because a rename would break it
 
 Someone who has never seen the code should be able to say whether it passed. When a case comes from a
-numbered requirement, end the line with its ID. When what should happen isn't decided, don't guess in
-the list: settle it first, or ask.
+numbered requirement, end the line with its ID.
+
+When nobody has said what should happen, don't stop to ask. Choose the most sensible outcome, go on,
+and end the line with **[assumed]**, so that a person can see which outcomes are not theirs.
 
 ## Arranging the list
 
@@ -48,6 +50,7 @@ Name who writes those tests, and do it once the pieces are in place.
 - A refund on day 30 → the full amount is paid back (R2)
 - A refund on day 31 → refused, and the order is unchanged (R3)
 - A second refund of the same order → refused (R4)
+- A refund of 0 → refused, and nothing is paid back [assumed]
 
 ### Together
 - An order is placed, refunded and then exported → the export shows the refund
