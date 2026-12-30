@@ -40,10 +40,10 @@ so don't let one agent have twice as much as the others.
 
 | The work | Saved | What to do |
 | --- | --- | --- |
-| three features of 5 minutes each | 10 minutes | split, one agent for each |
-| ten file formats of about 1 minute each, five free agents | 8 minutes | split, two formats for each agent |
+| four report pages of 6 minutes each | 18 minutes | split, one agent for each |
+| twelve small import checks of 1 minute each, four free agents | 9 minutes | split, three checks for each agent |
 | two screens of 4 minutes each | 4 minutes | do it yourself, as it saves almost nothing |
-| five small fixes | 1 to 2 minutes | do it yourself |
+| a dozen wording changes | under a minute | do it yourself |
 
 If agents are failing from low memory or usage limits, don't add any.
 
