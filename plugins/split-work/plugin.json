@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "split-work",
+  "version": "0.1.0",
+  "description": "Decide whether to split a task between agents, and hand over the pieces so that they fit together again.",
+  "author": {
+    "name": "matiascshaha",
+    "url": "https://github.com/matiascshaha"
+  },
+  "repository": "https://github.com/matiascshaha/agent-commons"
+}

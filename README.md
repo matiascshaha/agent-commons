@@ -19,6 +19,7 @@ One skill per job, kept small. Each is in `plugins/<name>/skills/<name>/`.
 | `incident-report` | Report an incident, see it diagnosed and fixed, and find which layer should have caught it. |
 | `eval-it` | Fix an agent, prompt or skill that is not working: show the problem with an eval, then improve against it. For sessions with a person, not for agents that run on their own: it waits for an OK before spending. |
 | `slack` | Use Slack as the agent's own app: read the channels it is in, post there and message people. Also holds an MCP server. |
+| `split-work` | Decide whether to split a task between agents, and hand over the pieces so that they fit together again. |
 | `system-design` | Design the structure so a team can build in parallel without duplicated logic. |
 | `first-principles` | Reason from the goal and constraints instead of the nearest pattern. Opt-in: recent models reason well on their own, and forcing a recipe can cost more without helping. |
 
