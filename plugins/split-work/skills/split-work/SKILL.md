@@ -39,7 +39,7 @@ For each one, write down:
 
 A piece is large enough when it would take you about 5 minutes or more. Signs of that:
 
-- several hundred lines of new code and tests
+- 500 to 1,000 lines of new code and tests, or more
 - a part of the project that you haven't read yet
 - tests or builds that take minutes to run
 
