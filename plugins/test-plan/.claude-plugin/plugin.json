@@ -1,0 +1,10 @@
+{
+  "name": "test-plan",
+  "version": "0.1.0",
+  "description": "List the cases that must be tested before the code is written: what happens, and what should come of it.",
+  "author": {
+    "name": "matiascshaha",
+    "url": "https://github.com/matiascshaha"
+  },
+  "repository": "https://github.com/matiascshaha/agent-commons"
+}

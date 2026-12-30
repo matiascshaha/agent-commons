@@ -13,6 +13,7 @@ One skill per job, kept small. Each is in `plugins/<name>/skills/<name>/`.
 | `code-review` | Review a change and give a verdict the author can act on. |
 | `code-standard` | One definition of good code: a short guide, a rubric for reviewers, checks a machine can run, and an example layout. |
 | `codebase-maintenance` | Keep a whole repo clean on a schedule: dead code, duplicated code, and docs that no longer match the code. |
+| `test-plan` | List the cases that must be tested before the code is written. |
 | `testing` | Write and run tests, and report failures precisely. |
 | `root-cause-analysis` | Find why something failed: what should happen, what happened, and the mechanism between them, concluding no more strongly than the evidence allows. |
 | `incident-report` | Report an incident, see it diagnosed and fixed, and find which layer should have caught it. |
