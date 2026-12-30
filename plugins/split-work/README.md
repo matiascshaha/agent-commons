@@ -11,5 +11,8 @@ Decide whether to split a task between agents, and hand over the pieces so that 
 When an agent has a task and could give parts of it to other agents. It never stops to ask a person, so
 agents that run on their own can have it too.
 
-The rules come from what Anthropic has published about running agents in parallel. The limits "two
-pieces" and "one page" do not: they are a starting point, to be tested.
+The rules come from what Anthropic has published about running agents in parallel, and from one
+comparison in Virtual Department's evals (December 30, 2026). There, one agent built ten small pieces in
+13 minutes. Ten agents with one piece each needed 16, for almost five times the cost. The limit "about 5
+minutes" is an estimate from the times of those two runs, and "one page" is a starting point. Neither
+has been tested.
