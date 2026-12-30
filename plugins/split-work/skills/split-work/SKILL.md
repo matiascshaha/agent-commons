@@ -5,12 +5,17 @@ description: Decide whether to split a task between agents, and hand over the pi
 
 # Decide whether to split a task between agents
 
-The aim is to finish sooner. Large pieces that can be built at the same time go to other agents, and
-small work stays with you.
+The aim is to finish sooner. Four facts decide when splitting does that:
 
-Every agent you add costs time before it saves any. You write its brief, it reads the project from the
-start, and its change gets a review of its own. It can't see your conversation: it knows only what you
-write to it, and you see only what it sends back.
+- **One agent does one thing at a time.** More work at once needs more agents.
+- **Only independent work overlaps.** The job takes at least as long as its longest chain of steps that
+  wait for each other.
+- **Every handover costs time, however small the piece is.** You write a brief, the agent reads the
+  project from the start, and its change gets a review of its own. It can't see your conversation: it
+  knows only what you write to it, and you see only what it sends back.
+- **You are one agent too.** Every agent you add reports to you, so a few large pieces beat many small ones.
+
+So split when the time you save is clearly more than the time that handing over costs.
 
 ## Hand off heavy reading, even if there is only one piece
 
@@ -35,32 +40,33 @@ For each one, write down:
 - the command or test that proves it works
 - what it needs from another piece
 
-### 2. Put small pieces together until each one is large
+### 2. Make the pieces independent, few and large
 
-A piece is large enough when it would take you about 5 minutes or more. Signs of that:
-
-- 500 to 1,000 lines of new code and tests, or more
-- a part of the project that you haven't read yet
-- tests or builds that take minutes to run
-
-Ten small, similar pieces are not ten jobs. Example: to read the files of ten more banks, at about a
-minute for each, use two or three agents with three to five banks each. One agent for each bank was
-slower than one agent for all ten, and cost almost five times as much.
-
-### 3. Split if all three are true
-
-- **At least two large pieces are left.** Otherwise do it all yourself. That includes several small
-  fixes, however many.
-- **No piece waits for another.** Each piece's test can pass before the other pieces exist. Pieces are
-  not independent if they change the same file, change the same database table, or affect the same
-  test. Example: two agents edit different files, but both change what the home screen shows, so both
-  can break the home screen test. Put such pieces together, or do them one after the other.
-- **Each piece fits in a one-page brief.** If you would have to pass on most of what you have read so
+- Pieces are not independent if they change the same file, change the same database table, or affect the
+  same test. Example: two agents edit different files, but both change what the home screen shows, so
+  both can break the home screen test. Put such pieces together.
+- If one piece needs another, see whether step 4 lets both start now.
+- Put small pieces together until there are no more of them than free agents. A piece that waits for an
+  agent saves no time.
+- Each piece must fit in a one-page brief. If you would have to pass on most of what you have read so
   far, do that piece yourself.
 
-If all three are true, split, even though it costs more. Start all the pieces at once, and no more of
-them than there are free agents: a piece that waits for an agent saves no time. If agents are failing
-from low memory or usage limits, don't add any.
+### 3. Split if it saves more time than it costs
+
+Estimate how long you would need to build each piece. As a rough guide, 1,000 lines of new code and
+tests take about 5 minutes, and slow tests or code that you haven't read yet add to that.
+
+- **Time saved** = all pieces added together, minus the longest one.
+- **Time it costs** = about 5 minutes for the whole split.
+
+| The work | Saved | What to do |
+| --- | --- | --- |
+| three features of 10 minutes each | 20 minutes | split |
+| ten file formats of about 1 minute each, for three agents | 5 to 6 minutes | do it yourself, as it saves almost nothing |
+| five small fixes | 1 to 2 minutes | do it yourself |
+
+When it does save time, split, even though it costs more money, and start all the pieces at once. If
+agents are failing from low memory or usage limits, don't add any.
 
 ### 4. If one piece needs another
 
