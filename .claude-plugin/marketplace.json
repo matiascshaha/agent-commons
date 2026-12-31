@@ -53,6 +53,11 @@
       "description": "Use Slack as your own app: read the channels it is in, post there and message people, with a skill on when to."
     },
     {
+      "name": "parallelize-agents",
+      "source": "./plugins/parallelize-agents",
+      "description": "Decide whether to split a task between agents, and hand over the pieces so that they fit together again."
+    },
+    {
       "name": "system-design",
       "source": "./plugins/system-design",
       "description": "Design the structure of a feature or system so a team can build it in parallel without duplicated logic."
